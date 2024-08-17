@@ -1,26 +1,6 @@
 import React from "react";
+import experienceData from "../exports/Experience";
 import "../styles/ExperienceTimeline.scss";
-
-const workExperienceData = [
-  {
-    date: "Jan 2022 - Aug 2022",
-    description:
-      "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Vivamus sit amet nulla blandit, sodales odio quis, semper nisi.",
-    role: "Programmer Analyst Trainee - Intern",
-  },
-  {
-    date: "Sep 2022 - Dec 2022",
-    description:
-      "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Vivamus sit amet nulla blandit, sodales odio quis, semper nisi.",
-    role: "Software Developer - Intern",
-  },
-  {
-    date: "Jan 2023 - Present",
-    description:
-      "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Vivamus sit amet nulla blandit, sodales odio quis, semper nisi.",
-    role: "Software Developer",
-  },
-];
 
 function WorkExperience() {
   return (
@@ -32,7 +12,7 @@ function WorkExperience() {
       <div className="h-screen w-full flex flex-col">
         <div id="timeline" className="flex-1 p-4">
           <ul className="line h-4/5 space-y-6 md:space-y-8">
-            {workExperienceData.map((experience, index) => (
+            {experienceData.map((experience, index) => (
               <li
                 key={index}
                 className="flex flex-col md:flex-row md:space-x-4 items-start md:items-center"

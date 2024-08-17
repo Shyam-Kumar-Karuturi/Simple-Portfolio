@@ -1,7 +1,7 @@
 const About = () => {
   const txt = `a passionate and skilled full-stack web developer with a strong background in creating dynamic and user-friendly applications. 
     With a blend of technical expertise and creative problem-solving,
-    I strive to build innovative digital solutions to provide an exceptional user experience..`;
+    I strive to build innovative digital solutions to provide an exceptional user experience.`;
 
   return (
     <div className="p-4">
