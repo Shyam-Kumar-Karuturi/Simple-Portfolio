@@ -68,7 +68,8 @@ function App() {
     $.scrollify({
       section: ".js--scrollify",
       sectionName: "section-name",
-      overflowScroll: false,
+      standardScrollElements: ".no-scrollify",
+      overflowScroll: true,
       before(index, sections) {
         const ref = sections[index].data("section-name");
         setActiveSection(ref);
