@@ -90,8 +90,11 @@ function Projects() {
               {projectsData.map((project, index) =>
                 visibleProjects.includes(index) ? (
                   <Tilt
-                    className={`h-full w-full sm:w-1/3 lg:w-1/4`}
+                    className={`h-full`}
                     key={index}
+                    style={{
+                      width: `calc(${100 / cardsToShow}%)`,
+                    }}
                   >
                     <motion.div
                       variants={fadeIn(fadeInParams)}
@@ -103,7 +106,10 @@ function Projects() {
                           scale: 1,
                           speed: 450,
                         }}
-                        style={{ height: "calc(100% - 40px)" }}
+                        style={{
+                          height:
+                            cardsToShow < 4 ? "100%" : "calc(100% - 20px)",
+                        }}
                         className="bg-tertiary rounded-[20px] flex justify-evenly items-center flex-col overflow-visible"
                       >
                         <ProjectCard

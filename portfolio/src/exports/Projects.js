@@ -102,9 +102,13 @@ const Projects = [
         style: "text-indigo-700 bg-indigo-50 ring-indigo-600/10",
       },
       {
-        name: "Material-UI",
+        name: "Ionic",
         style: "text-teal-700 bg-teal-50 ring-teal-600/10",
       },
+      // {
+      //   name: "Material-UI",
+      //   style: "text-teal-700 bg-teal-50 ring-teal-600/10",
+      // },
     ],
     description: `A specialized web application built to streamline the registration and management of transportation vehicles, drivers, goods, and services within a company. 
       Utilizing Angular for a dynamic user interface, Django for backend processing, and MySQL for secure data storage,
