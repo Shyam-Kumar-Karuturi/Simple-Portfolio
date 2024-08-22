@@ -15,7 +15,9 @@ function ProjectCard(props) {
         <div>
           <img src={image} alt={title} className="rounded-2xl h-40 w-full" />
         </div>
-        <h3 className="text-lg font-bold text-sky-300 mt-2">{title}</h3>
+        <h3 className="text-sm md:text-lg font-bold text-sky-300 mt-2">
+          {title}
+        </h3>
         <div className="mt-1 text-xs font-medium uppercase text-purple-800 space-x-2 space-y-2">
           {technologies.map((technology) => (
             <div

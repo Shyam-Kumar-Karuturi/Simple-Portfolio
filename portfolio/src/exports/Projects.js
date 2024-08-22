@@ -10,11 +10,6 @@ import RBCB from "../assets/RBCB.png";
 
 import Clones from "../assets/Clone-apps.png";
 
-import Deliveroo from "../assets/Deliveroo.png";
-import Tinder from "../assets/Tinder.jpeg";
-import Uber from "../assets/Uber.jpeg";
-import Signal from "../assets/Signal.jpg";
-
 import Taskier from "../assets/Taskier.jpg";
 
 const Projects = [

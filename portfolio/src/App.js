@@ -56,6 +56,7 @@ function App() {
       navigate: $(".js--navigate"),
       navigateItems: $(".js--navigate-items"),
       navigateLink: $(".js--navigate-link"),
+      standardScrollElements: $(".js--no-scrollify"),
     };
 
     elements.navigateItems.on("click", ".js--navigate-link", (ev) => {

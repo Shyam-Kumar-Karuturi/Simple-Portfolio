@@ -15,7 +15,6 @@ function ContactForm() {
       const emailInput = form.current.elements.namedItem("mail_id");
       const firstName = form.current.elements.namedItem("first_name");
       const lastName = form.current.elements.namedItem("last_name");
-      console.log(firstName.value + lastName.value);
       if (firstName.value + lastName.value !== "") {
         setName(firstName.value + " " + lastName.value);
       }
@@ -36,6 +35,7 @@ function ContactForm() {
           () => {
             setDisplayNotification(true);
             setEmailError(false);
+            form.current.reset();
           },
           (error) => {
             console.log("FAILED...", error.text);
@@ -156,7 +156,7 @@ function ContactForm() {
                       >
                         SEND
                       </button>
-                      <div className="flex flex-row">
+                      {/* <div className="flex flex-row">
                         <div>
                           <a
                             href="https://www.linkedin.com/in/shyam-kumar-karuturi-0512931b0/"
@@ -174,7 +174,7 @@ function ContactForm() {
                             />
                           </a>
                         </div>
-                      </div>
+                      </div> */}
                     </div>
                   </div>
                 </div>

@@ -74,13 +74,7 @@ function Projects() {
       >
         <div className="h-full flex flex-wrap content-center justify-center">
           <div className="relative flex flex-row h-5/6 w-full justify-between content-baseline">
-            <button
-              className=""
-              disabled={visibleProjects[0] === 0}
-              onClick={() => {
-                setVisibleProjects(visibleProjects.map((index) => index - 1));
-              }}
-            >
+            <button className="" disabled={visibleProjects[0] === 0}>
               <img
                 className={
                   "max-w-12" +
@@ -88,6 +82,9 @@ function Projects() {
                 }
                 src={backwardArrow}
                 alt="previous"
+                onClick={() => {
+                  setVisibleProjects(visibleProjects.map((index) => index - 1));
+                }}
               />
             </button>
             <div className="flex overflow-visible">
@@ -127,9 +124,6 @@ function Projects() {
                 visibleProjects[visibleProjects.length - 1] ===
                 projectsData.length - 1
               }
-              onClick={() => {
-                setVisibleProjects(visibleProjects.map((index) => index + 1));
-              }}
             >
               <img
                 className={
@@ -142,6 +136,9 @@ function Projects() {
                 }
                 src={forwardArrow}
                 alt="next"
+                onClick={() => {
+                  setVisibleProjects(visibleProjects.map((index) => index + 1));
+                }}
               />
             </button>
           </div>
