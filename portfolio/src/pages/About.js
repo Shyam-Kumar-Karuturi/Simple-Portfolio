@@ -1,3 +1,5 @@
+import linkedInIcon from "../assets/linkedin.svg";
+
 const About = () => {
   const txt = `a passionate and skilled full-stack web developer with a strong background in creating dynamic and user-friendly applications. 
     With a blend of technical expertise and creative problem-solving,
@@ -12,7 +14,27 @@ const About = () => {
         </div>
         <div className="py-4">
           <div className="font-black text-orange-500">Shyam Kumar</div>
-          <div className="font-black text-orange-500">Karuturi 👋🏻</div>
+          <div className="flex">
+            <div className="sm:flex font-black text-orange-500">
+              <div>Karuturi</div>
+              <div className="flex">
+                {" "}
+                <div className="flex">👋🏻</div>
+                <a
+                  href="https://www.linkedin.com/in/shyam-kumar-karuturi-0512931b0/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="ml-2 self-end"
+                >
+                  <img
+                    src={linkedInIcon}
+                    alt="LinkedIn"
+                    style={{ width: "32px", height: "32px" }}
+                  />
+                </a>
+              </div>
+            </div>
+          </div>
         </div>
       </div>
 

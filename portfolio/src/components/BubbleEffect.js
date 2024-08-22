@@ -40,7 +40,7 @@ function BubbleEffect({ isActive, setActiveSection, label, icon }) {
   return (
     <div
       className="flex flex-col justify-around items-center relative"
-      onClick={() => setActiveSection(label)}
+      // onClick={() => setActiveSection(label)}
     >
       <div>
         <label className="flex items-center justify-center relative wrapper bubb">

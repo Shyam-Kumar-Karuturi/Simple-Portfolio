@@ -3,9 +3,12 @@
   <head>
     <meta charset="utf-8" />
     <link rel="icon" type="image/x-icon" href="%PUBLIC_URL%/favicon.ico" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, user-scalable=no, minimum-scale=1.0, maximum-scale=1.0, viewport-fit=cover, orientation=portrait"
+    />
     <meta name="theme-color" content="#000000" />
-    
+
     <!-- Meta Description: Descriptive, includes relevant keywords -->
     <meta
       name="description"
@@ -13,25 +16,99 @@
     />
 
     <!-- Additional Meta Tags for SEO -->
-    <meta name="keywords" content="Shyam Kumar Karuturi, Full Stack Developer, React, JavaScript, Portfolio, Web Developer" />
+    <meta
+      name="keywords"
+      content="Shyam Kumar Karuturi, Full Stack Developer, React, JavaScript, Portfolio, Web Developer"
+    />
     <meta name="author" content="Shyam Kumar Karuturi" />
 
     <!-- Open Graph Meta Tags for better social media integration -->
     <meta property="og:title" content="Shyam Kumar Karuturi's Portfolio" />
-    <meta property="og:description" content="Explore the projects and skills of Shyam Kumar Karuturi, a Full Stack Developer specializing in React and JavaScript." />
+    <meta
+      property="og:description"
+      content="Explore the projects and skills of Shyam Kumar Karuturi, a Full Stack Developer specializing in React and JavaScript."
+    />
     <meta property="og:image" content="%PUBLIC_URL%/SK.png" />
-    <meta property="og:url" content="https://your-portfolio-url.com" /> <!-- Replace with your actual URL -->
+    <meta property="og:url" content="https://your-portfolio-url.com" />
+    <!-- Replace with your actual URL -->
     <meta property="og:type" content="website" />
 
     <!-- Twitter Card Meta Tags for Twitter sharing -->
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="Shyam Kumar Karuturi's Portfolio" />
-    <meta name="twitter:description" content="Explore the projects and skills of Shyam Kumar Karuturi, a Full Stack Developer specializing in React and JavaScript." />
+    <meta
+      name="twitter:description"
+      content="Explore the projects and skills of Shyam Kumar Karuturi, a Full Stack Developer specializing in React and JavaScript."
+    />
     <meta name="twitter:image" content="%PUBLIC_URL%/SK.png" />
 
     <title>Shyam Kumar Karuturi | Full Stack Developer Portfolio</title>
   </head>
   <body>
-    <div id="root"></div>
+    <div id="root">
+      <!-- Your app content will be here -->
+    </div>
+    <div class="landscape-message-container">
+      <div class="landscape-message">
+        Please rotate your device to portrait mode to view this site properly.
+      </div>
+    </div>
+    <style>
+      .landscape-message-container {
+        margin: 0;
+        padding: 0;
+        overflow: hidden;
+        height: 10vh;
+        width: 100vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+      }
+
+      .landscape-message {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        background-color: #000;
+        color: #fff;
+        font-size: 1.5rem;
+        opacity: 0;
+        transition: opacity 0.5s ease;
+      }
+    </style>
+
+    <script>
+      function isMobileDevice() {
+        return window.innerWidth < 768; // Adjust this value based on the expected max width of mobile devices
+      }
+
+      function handleOrientation() {
+        const isLandscape = window.innerWidth > window.innerHeight;
+        const isMobile = isMobileDevice();
+        const rootElement = document.getElementById("root");
+        const messageElement = document.querySelector(".landscape-message");
+
+        if (isMobile && isLandscape) {
+          rootElement.style.display = "none";
+          messageElement.style.display = "flex";
+          messageElement.style.opacity = 1;
+        } else {
+          rootElement.style.display = "flex";
+          messageElement.style.display = "none";
+          messageElement.style.opacity = 0;
+        }
+      }
+
+      // Initial check
+      window.addEventListener("load", handleOrientation);
+
+      // Handle orientation changes
+      window.addEventListener("resize", handleOrientation);
+    </script>
   </body>
 </html>

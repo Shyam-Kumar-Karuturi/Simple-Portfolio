@@ -93,7 +93,7 @@ function Projects() {
                   <Tilt className={`h-full w-1/${cardsToShow}`} key={index}>
                     <motion.div
                       variants={fadeIn(fadeInParams)}
-                      className="h-full green-pink-gradient rounded-[20px] shadow-card overflow-visible"
+                      className="h-full green-pink-gradient rounded-[20px] shadow-card overflow-visible proj-card"
                     >
                       <div
                         options={{

@@ -41,10 +41,10 @@ const SkillsData = [
         name: "Three.js",
         icon: Icons.threejsIcon,
       },
-      {
-        name: "GSAP",
-        icon: Icons.gsapIcon,
-      },
+      // {
+      //   name: "GSAP",
+      //   icon: Icons.gsapIcon,
+      // },
     ],
   },
   {
