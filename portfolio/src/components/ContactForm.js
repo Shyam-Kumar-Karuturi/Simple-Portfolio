@@ -156,25 +156,6 @@ function ContactForm() {
                       >
                         SEND
                       </button>
-                      {/* <div className="flex flex-row">
-                        <div>
-                          <a
-                            href="https://www.linkedin.com/in/shyam-kumar-karuturi-0512931b0/"
-                            target="_blank"
-                            rel="noreferrer"
-                          >
-                            <img
-                              src={linkedInIcon}
-                              alt="LinkedIn"
-                              style={{
-                                width: "3rem",
-                                height: "3rem",
-                                borderRadius: "50%",
-                              }}
-                            />
-                          </a>
-                        </div>
-                      </div> */}
                     </div>
                   </div>
                 </div>
