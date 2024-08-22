@@ -8,6 +8,8 @@ import restaurantImage from "../assets/restaurant.jpg";
 import FOMS from "../assets/FOMS.jpeg";
 import RBCB from "../assets/RBCB.png";
 
+import Clones from "../assets/Clone-apps.png";
+
 import Deliveroo from "../assets/Deliveroo.png";
 import Tinder from "../assets/Tinder.jpeg";
 import Uber from "../assets/Uber.jpeg";
@@ -235,7 +237,7 @@ const Projects = [
     link: "",
   },
   {
-    title: "Deliveroo",
+    title: "Clone Apps: Deliveroo, Tinder, Uber, Signal",
     technologies: [
       {
         name: "React",
@@ -251,71 +253,8 @@ const Projects = [
       },
     ],
     description:
-      "A mobile application created to replicate the core features of Deliveroo, allowing users to order food from local restaurants and track deliveries in real-time, built with [mention technologies used, e.g., React Native, Node.js, MongoDB].",
-    image: Deliveroo,
-    link: "",
-  },
-  {
-    title: "Tinder",
-    technologies: [
-      {
-        name: "React",
-        style: "text-red-700 bg-red-50 ring-red-600/10",
-      },
-      {
-        name: "Angular",
-        style: "text-yellow-800 bg-yellow-50 ring-yellow-600",
-      },
-      {
-        name: "Django",
-        style: "text-yellow-800 bg-yellow-50 ring-yellow-600",
-      },
-    ],
-    description:
-      "A mobile application designed to mimic Tinder's functionality, enabling users to browse profiles, swipe to express interest, and match with others, developed using [mention technologies used, e.g., React Native, Firebase, Node.js].",
-    image: Tinder,
-    link: "",
-  },
-  {
-    title: "Uber",
-    technologies: [
-      {
-        name: "React",
-        style: "text-red-700 bg-red-50 ring-red-600/10",
-      },
-      {
-        name: "Angular",
-        style: "text-yellow-800 bg-yellow-50 ring-yellow-600",
-      },
-      {
-        name: "Django",
-        style: "text-purple-700 bg-purple-50 ring-purple-700",
-      },
-    ],
-    description:
-      "A mobile application developed to duplicate Uber's ride-hailing services, allowing users to book rides, track drivers, and manage payments, utilizing [mention technologies used, e.g., Swift/Java, Firebase, Node.js].",
-    image: Uber,
-    link: "",
-  },
-  {
-    title: "Signal",
-    technologies: [
-      {
-        name: "React",
-        style: "text-red-700 bg-red-50 ring-red-600/10",
-      },
-      {
-        name: "Angular",
-        style: "text-yellow-800 bg-yellow-50 ring-yellow-600",
-      },
-      {
-        name: "Django",
-        style: "text-purple-700 bg-purple-50 ring-purple-700",
-      },
-    ],
-    description:
-      "A mobile application created to emulate the secure messaging features of Signal, offering end-to-end encrypted communication for texts, calls, and media, built using [mention technologies used, e.g., React Native, WebRTC, Node.js].",
-    image: Signal,
+      "a comprehensive mobile applications development that replicate the functionalities of popular platforms like Deliveroo, Tinder, Uber, and Signal. This suite includes a food ordering and delivery system, a social networking platform for swiping and matching, a ride-hailing service for booking and tracking rides, and a secure communication app offering end-to-end encrypted messaging and calls. Developed using technologies such as [mention technologies used, e.g., React Native, Node.js, Firebase], these clones provide seamless, user-friendly experiences while demonstrating the ability to recreate complex systems with precision and functionality.",
+    image: Clones,
     link: "",
   },
   {
