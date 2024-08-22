@@ -23,6 +23,7 @@ import sqlite3Icon from "../assets/sqlite3-icon.png";
 import cloudComputingIcon from "../assets/cloud-computing-icon.png";
 import dockerIcon from "../assets/docker-icon.svg";
 import gitIcon from "../assets/git-icon.svg";
+import postmanIcon from "../assets/postman-icon.png";
 
 // Programming Methodologies Icons
 import dsaIcon from "../assets/dsa-icon.png";
@@ -52,6 +53,7 @@ const icons = {
   cloudComputingIcon,
   dockerIcon,
   gitIcon,
+  postmanIcon,
   dsaIcon,
   oopsIcon,
   seoIcon,

@@ -8,7 +8,6 @@ import ProjectCard from "../components/ProjectCard";
 import backwardArrow from "../assets/backwardArrow.svg";
 import forwardArrow from "../assets/forwardArrow.svg";
 
-import restaurantImage from "../assets/restaurant.jpeg";
 import projectsData from "../exports/Projects";
 
 function Projects() {

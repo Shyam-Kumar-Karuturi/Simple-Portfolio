@@ -121,6 +121,10 @@ const SkillsData = [
         name: "Git",
         icon: Icons.gitIcon,
       },
+      {
+        name: "Postman",
+        icon: Icons.postmanIcon,
+      },
       // {
       //     'name': 'Kubernetes',
       //     'icon': Icons.kubernetesIcon
@@ -216,10 +220,6 @@ const SkillsData = [
   //         {
   //             'name': 'Trello',
   //             'icon': Icons.trelloIcon
-  //         },
-  //         {
-  //             'name': 'Postman',
-  //             'icon': Icons.postmanIcon
   //         },
   //         {
   //             'name': 'Docker',

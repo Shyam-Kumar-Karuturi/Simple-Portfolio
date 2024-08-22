@@ -1,7 +1,6 @@
 import React, { useState, useRef, useEffect } from "react";
 import emailjs from "@emailjs/browser";
 import "../styles/ContactForm.scss";
-import linkedInIcon from "../assets/linkedin.svg";
 
 function ContactForm() {
   const form = useRef(null);
@@ -26,10 +25,10 @@ function ContactForm() {
       }
       emailjs
         .sendForm(
-          "gmail_service",
-          "template_ndxincu",
+          "karuturi's_gmail",
+          "template_u42lte1",
           form.current,
-          "_OJjlppAUFg9yCnzd"
+          "nswUnlqvc0CrlFt3K"
         )
         .then(
           () => {
