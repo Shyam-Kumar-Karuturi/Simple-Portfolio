@@ -82,12 +82,29 @@ function App() {
           .removeClass("is--active");
         elements.navigateLink.eq(index).addClass("is--active");
       },
-      afterRender() {},
+      afterRender() {
+        $("body").css("overflow-x", "hidden");
+      },
     });
+
+    // Add an event listener to force the overflow-x: hidden behavior
+    const handleScroll = () => {
+      window.scrollTo(0, window.scrollY);
+    };
+
+    window.addEventListener("scroll", handleScroll);
+
+    return () => {
+      window.removeEventListener("scroll", handleScroll);
+    };
   }, []);
 
   return (
-    <div>
+    <div
+      style={{
+        overflowX: "hidden !important",
+      }}
+    >
       <nav className="section-navigate js--navigate">
         <ul className="flex flex-col items-center section-navigate__items js--navigate-items">
           {panelSections.map((section, index) => {

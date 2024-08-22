@@ -89,7 +89,10 @@ function Projects() {
             <div className="flex overflow-visible">
               {projectsData.map((project, index) =>
                 visibleProjects.includes(index) ? (
-                  <Tilt className={`h-full w-1/${cardsToShow}`} key={index}>
+                  <Tilt
+                    className={`h-full w-full sm:w-1/3 lg:w-1/4`}
+                    key={index}
+                  >
                     <motion.div
                       variants={fadeIn(fadeInParams)}
                       className="h-full green-pink-gradient rounded-[20px] shadow-card overflow-visible proj-card"
