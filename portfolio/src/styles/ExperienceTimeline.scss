@@ -7,19 +7,15 @@ ul {
     --------------------------------------------*/
 #timeline {
   width: 100%;
-  // height: 20rem;
   background-color: transparent;
-  // padding: 20px 1%;
   overflow: hidden;
   padding-top: 5%;
   padding-bottom: 3%;
 }
 
 #timeline ul {
-  /* height: max-content; */
   border-top: 0;
   border-left: 4px solid transparent;
-  /* border-left-color: #7ab800; /* Fullback */
   border-left-color: #6e2585;
 
   -webkit-border-image: -webkit-linear-gradient(
@@ -71,7 +67,6 @@ ul {
 
 #timeline ul li:after {
   content: "\2713";
-  // font-family: fontawesome;
   display: block;
   width: 35px;
   height: 35px;
@@ -116,7 +111,6 @@ ul {
 }
 
 #timeline ul li:nth-child(odd) .cont {
-  //   width: fit-content;
   -webkit-transform-origin: left;
   transform-origin: left;
   -webkit-transition: transform 1.5s linear;
@@ -124,7 +118,6 @@ ul {
 }
 
 #timeline ul li:nth-child(even) .cont {
-  //   width: fit-content;
   -webkit-transform-origin: right;
   transform-origin: right;
   -webkit-transition: transform 1.5s linear;
@@ -147,41 +140,6 @@ ul {
   color: #ce1126;
 }
 
-// #timeline ul li:last-child .cont
-// {
-//   color: #6e2585
-// }
-
-// #timeline ul li:nth-child(odd):hover .cont
-// {
-//   text-align: left;
-//   -webkit-transform: rotateY(-175deg) translate3d(60px,-50px,5px);
-//   transform: rotateY(-175deg) translate3d(60px,-50px,5px);
-//   -webkit-transition: transform 1.5s linear;
-//   transition: transform 1.5s linear;
-// }
-
-// #timeline ul li:nth-child(even):hover .cont {
-//   text-align: left;
-//   -webkit-transform: rotateY(175deg) translate3d(-60px, -50px, 5px);
-//   transform: rotateY(175deg) translate3d(-60px, -50px, 5px);
-//   -webkit-transition: transform 1.5s linear;
-//   transition: transform 1.5s linear;
-// }
-
-// #timeline ul li:nth-child(odd):hover .cont p,
-// #timeline ul li:nth-child(odd):hover .cont h3
-// {
-//   -webkit-transform: rotateY(-175deg);
-//   transform: rotateY(-175deg)
-// }
-
-// #timeline ul li:nth-child(even):hover .cont p,
-// #timeline ul li:nth-child(even):hover .cont h3 {
-//   -webkit-transform: rotateY(175deg);
-//   transform: rotateY(175deg);
-// }
-
 #timeline ul li:nth-child(2) .cont time {
   background-color: #0085c3;
 }
@@ -194,19 +152,6 @@ ul {
   background-color: #ce1126;
 }
 
-// #timeline ul li:last-child .cont time{background-color: #6E2585}
-
-// #timeline ul li:nth-child(odd):hover .cont time
-// {
-//   -webkit-transform: rotateY(-175deg);
-//   transform: rotateY(-175deg)
-// }
-
-// #timeline ul li:nth-child(even):hover .cont time {
-//   -webkit-transform: rotateY(175deg);
-//   transform: rotateY(175deg);
-// }
-
 #timeline ul li .cont p {
   display: block;
 }
@@ -214,12 +159,6 @@ ul {
 #timeline ul li:nth-child(n + 1):after {
   left: -18px;
 }
-
-// #timeline ul li:first-child:after,
-// #timeline ul li:first-child .cont
-// {
-//   top: 8%
-// }
 
 #timeline ul li:nth-child(2):after,
 #timeline ul li:nth-child(2) .cont {
@@ -230,26 +169,6 @@ ul {
 #timeline ul li:nth-child(3) .cont {
   top: 80%;
 }
-
-// #timeline ul li:nth-child(4):after,
-// #timeline ul li:nth-child(4) .cont
-// {
-//   top: 68%
-// }
-
-// #timeline ul li:last-child:after,
-// #timeline ul li:last-child .cont
-// {
-//   top: 88%
-// }
-
-// #timeline ul li:nth-child(n+1):hover:after
-// {
-//   -webkit-transform: rotateZ(360deg);
-//   transform: rotateZ(360deg);
-//   -webkit-transition: transform 1s linear;
-//   transition: transform 1s linear
-// }
 
 #timeline ul li:first-child .cont {
   border-color: #7ab800;
@@ -266,8 +185,6 @@ ul {
 #timeline ul li:nth-child(4) .cont {
   border-color: #ce1126;
 }
-
-// #timeline ul li:last-child .cont{ border-color: #6e2585}
 
 #timeline ul li:nth-child(1) .cont {
   left: 5%;
@@ -339,11 +256,6 @@ ul {
 #timeline ul li:nth-child(4) .cont:before {
   border-color: transparent transparent transparent #ce1126;
 }
-
-// #timeline ul li:last-child .cont:before
-// {
-//   border-color: transparent #6e2585 transparent transparent
-// }
 
 #timeline ul li:nth-child(odd) .cont:after {
   border-color: transparent #222223;
@@ -490,25 +402,6 @@ ul {
   #timeline ul li .cont time {
     font-size: 0.75rem;
   }
-
-  //   #timeline ul li:nth-child(even) .cont {
-  //     left: 0%;
-  //     text-align: right;
-  //     -webkit-transform: rotateY(175deg) translate3d(-60px, -50px, 5px);
-  //     transform: rotateY(175deg) translate3d(-60px, -50px, 5px);
-  //     -webkit-transition: transform 1.5s linear;
-  //     transition: transform 1.5s linear;
-  //   }
-  //   #timeline ul li:nth-child(even) .cont p,
-  //   #timeline ul li:nth-child(even) .cont h3 {
-  //     -webkit-transform: rotateY(175deg);
-  //     transform: rotateY(175deg);
-  //   }
-
-  //   #timeline ul li:nth-child(even) .cont time {
-  //     -webkit-transform: rotateY(175deg);
-  //     transform: rotateY(175deg);
-  //   }
 }
 /*-------------------------------------
              #End Timeline Rules
