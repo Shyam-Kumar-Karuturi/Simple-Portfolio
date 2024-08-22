@@ -15,15 +15,38 @@ function WorkExperience() {
             {experienceData.map((experience, index) => (
               <li
                 key={index}
-                className="flex flex-col md:flex-row md:space-x-4 items-start md:items-center"
+                className="flex flex-col md:flex-row md:space-x-4 items-start md:items-center no-scrollify"
               >
                 <div className="cont bg-transparent p-4 rounded-lg shadow-md w-full md:w-1/2">
-                  <h3 className="text-lg font-semibold">{experience.date}</h3>
-                  <p className="flex flex-wrap mt-2 text-gray-700">
-                    {experience.description}
+                  <h4 className="md:text-lg text-xs font-semibold">
+                    {experience.role.split("\n").map((line, index) => (
+                      <span key={index}>
+                        {line}
+                        <br />
+                      </span>
+                    ))}
+                  </h4>
+                  <p className="flex flex-wrap mt-1 text-yellow-50">
+                    {experience.description.split("\n").map((line, index) => (
+                      <span
+                        key={index}
+                        style={{
+                          textIndent: line.trim().startsWith("-")
+                            ? "-0.5em"
+                            : "0",
+                          paddingLeft: line.trim().startsWith("-")
+                            ? "0"
+                            : "3em",
+                          display: "block",
+                          marginBottom: "0.5em", // Adds space below each line
+                        }}
+                      >
+                        {line.trim()}
+                      </span>
+                    ))}
                   </p>
                   <div className="mt-2 text-sm text-gray-500">
-                    <time className="flex flex-wrap">{experience.role}</time>
+                    <time className="flex flex-wrap">{experience.date}</time>
                   </div>
                 </div>
               </li>

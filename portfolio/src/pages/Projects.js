@@ -83,7 +83,8 @@ function Projects() {
             >
               <img
                 className={
-                  "w-40" + (visibleProjects.includes(0) ? " opacity-40" : "")
+                  "max-w-12" +
+                  (visibleProjects.includes(0) ? " opacity-40" : "")
                 }
                 src={backwardArrow}
                 alt="previous"
@@ -92,7 +93,7 @@ function Projects() {
             <div className="flex overflow-visible">
               {projectsData.map((project, index) =>
                 visibleProjects.includes(index) ? (
-                  <Tilt className="h-full" key={index}>
+                  <Tilt className={`h-full w-1/${cardsToShow}`} key={index}>
                     <motion.div
                       variants={fadeIn(fadeInParams)}
                       className="h-full green-pink-gradient rounded-[20px] shadow-card overflow-visible"
@@ -108,10 +109,10 @@ function Projects() {
                       >
                         <ProjectCard
                           style={{ width: cardWidth, height: cardHeight }}
-                          title={project.title + " " + index}
+                          title={project.title}
                           technologies={project.technologies}
                           description={project.description}
-                          image={restaurantImage}
+                          image={project.image}
                           link={project.link}
                         />
                       </div>
@@ -132,7 +133,7 @@ function Projects() {
             >
               <img
                 className={
-                  "w-40" +
+                  "max-w-12" +
                   (visibleProjects.includes(
                     Math.max(...projectsData.map((_, i) => i))
                   )

@@ -64,7 +64,7 @@ ul {
   // );
   border-image-slice: 1;
   position: relative;
-  top: 7%;
+  top: 5%;
   left: 50%;
   perspective: 2000px;
 }
@@ -101,22 +101,14 @@ ul {
   background-color: #ce1126;
 }
 
-// #timeline ul li:last-child:after
-// {
-//   content: "\f11d";
-//   background-color: #6e2585
-// }
-
 #timeline ul li .cont {
-  //   width: fit-content;
   width: 45%;
   height: fit-content;
-  padding: 25px 10px 10px;
+  padding: 10px 10px 10px;
   border: 2px solid transparent;
   border-radius: 4px;
   -webkit-transform: translate(0, -55px);
   transform: translate(0, -55px);
-  text-transform: capitalize;
   line-height: 150%;
   font-size: 80%;
   position: absolute;
@@ -394,7 +386,7 @@ ul {
   text-transform: capitalize;
 }
 
-@media screen and (max-width: 720px) {
+@media screen and (max-width: 1024px) {
   #timeline ul {
     left: 1%;
     height: 70%;
@@ -402,20 +394,33 @@ ul {
   }
 
   #timeline ul li .cont {
-    //   width: fit-content;
+    overflow-y: scroll;
     left: 12%;
     width: 85%;
-    height: fit-content;
-    padding: 25px 10px 10px;
+    height: 33%;
+    padding: 10px 10px 10px;
     border: 2px solid transparent;
     border-radius: 4px;
     -webkit-transform: translate(0, -55px);
     transform: translate(0, -55px);
-    text-transform: capitalize;
     line-height: 150%;
-    font-size: 80%;
+    font-size: 0.75rem;
     position: absolute;
     top: 22px;
+    line-height: 0%;
+  }
+
+  #timeline ul li .cont time {
+    top: -5px; /* Adjust position to make it more visible */
+    left: 50%; /* Center it horizontally */
+    transform: translateX(-50%); /* Correct for centering offset */
+    font-size: 0.75rem; /* Slightly smaller font for smaller screens */
+    padding: 0.15em 1em; /* Adjust padding for smaller screens */
+    white-space: nowrap; /* Prevent text wrapping */
+  }
+
+  #timeline ul li .cont {
+    padding-top: 20px; /* Add space for the date */
   }
 
   #timeline ul li:nth-child(even) .cont:before {
@@ -483,11 +488,7 @@ ul {
 
   #timeline ul li .cont p,
   #timeline ul li .cont time {
-    font-size: 76%;
-  }
-
-  #timeline ul li .cont time {
-    // width: fit-content;
+    font-size: 0.75rem;
   }
 
   //   #timeline ul li:nth-child(even) .cont {
