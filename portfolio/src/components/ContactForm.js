@@ -5,6 +5,7 @@ import "../styles/ContactForm.scss";
 function ContactForm() {
   const form = useRef(null);
   const [displayNotification, setDisplayNotification] = useState(false);
+  const [displayError, setDisplayError] = useState(false);
   const [emailError, setEmailError] = useState(false);
   const [name, setName] = useState("Anonymous");
 
@@ -32,12 +33,14 @@ function ContactForm() {
         )
         .then(
           () => {
-            setDisplayNotification(true);
             setEmailError(false);
+            setDisplayError(false);
+            setDisplayNotification(true);
             form.current.reset();
           },
           (error) => {
-            console.log("FAILED...", error.text);
+            setDisplayNotification(false);
+            setDisplayError(true);
           }
         );
     }
@@ -52,6 +55,16 @@ function ContactForm() {
     }
     return () => clearTimeout(timeout);
   }, [displayNotification]);
+
+  useEffect(() => {
+    let timeout;
+    if (displayError) {
+      timeout = setTimeout(() => {
+        setDisplayError(false);
+      }, 5000); // Set the timeout to 5 seconds (5000 milliseconds)
+    }
+    return () => clearTimeout(timeout);
+  }, [displayError]);
 
   return (
     <>
@@ -78,6 +91,20 @@ function ContactForm() {
                     </p>
                     <p className="mt-1 text-sm leading-5 text-gray-500">
                       Will get back to you, as soon as possible.
+                    </p>
+                  </div>
+                </div>
+              </div>
+              {/* Error */}
+              <div
+                className={`${
+                  displayError ? "opacity-100" : "opacity-0"
+                } transition-opacity duration-1000 ease-in-out bg-red-700 rounded-lg shadow-md p-2 max-w-md w-fit sm:w-auto absolute top-0 m-4`}
+              >
+                <div className="flex items-center">
+                  <div className="ml-3">
+                    <p className="mt-1 text-sm leading-5 text-white">
+                      Something went wrong! Please try after sometime.
                     </p>
                   </div>
                 </div>
