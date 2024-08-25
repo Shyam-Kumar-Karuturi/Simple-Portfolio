@@ -143,7 +143,7 @@ function App() {
         {panelSections.map((section) => (
           <section
             key={section.name}
-            className={`section__${section.name} is--scrolled js--scrollify ${section.zIndex} sticky top-0`}
+            className={`section__${section.name} is--scrolled js--scrollify ${section.zIndex} sticky top-0 fullHeight`}
             data-section-name={section.name}
           >
             <div className="absolute w-full h-full bg-black">
