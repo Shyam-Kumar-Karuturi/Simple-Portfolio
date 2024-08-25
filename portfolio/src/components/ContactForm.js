@@ -8,8 +8,10 @@ function ContactForm() {
   const [displayError, setDisplayError] = useState(false);
   const [emailError, setEmailError] = useState(false);
   const [name, setName] = useState("Anonymous");
+  const [disableSubmitButton, setDisableSubmitButton] = useState(false);
 
   const sendEmail = (e) => {
+    setDisableSubmitButton(true);
     e.preventDefault();
     if (form.current) {
       const emailInput = form.current.elements.namedItem("mail_id");
@@ -53,6 +55,7 @@ function ContactForm() {
         setDisplayNotification(false);
       }, 5000); // Set the timeout to 5 seconds (5000 milliseconds)
     }
+    setDisableSubmitButton(false);
     return () => clearTimeout(timeout);
   }, [displayNotification]);
 
@@ -63,6 +66,7 @@ function ContactForm() {
         setDisplayError(false);
       }, 5000); // Set the timeout to 5 seconds (5000 milliseconds)
     }
+    setDisableSubmitButton(false);
     return () => clearTimeout(timeout);
   }, [displayError]);
 
@@ -178,7 +182,11 @@ function ContactForm() {
                         type="submit"
                         style={{
                           height: "3em",
+                          cursor: disableSubmitButton
+                            ? "not-allowed"
+                            : "pointer",
                         }}
+                        disabled={disableSubmitButton}
                       >
                         SEND
                       </button>
