@@ -20,8 +20,9 @@ function ProjectCard(props) {
             <div className="flex absolute border border-zinc-800 top-1 right-1 align-middle justify-center bg-white p-1 rounded-lg opacity-60 hover:opacity-100">
               <img
                 src={git}
-                className="h-8 w-8 rounded-3xl transform transition-transform duration-300 hover:scale-110 mr-2"
+                className="h-8 w-8 rounded-3xl transform transition-transform duration-300 hover:scale-110"
               />
+              <div className="h-8 w-px bg-gray-800 mx-1"></div>
               <img
                 src={connect}
                 className="h-8 w-8 rounded-xl transform transition-transform duration-300 hover:scale-110"
