@@ -1,4 +1,6 @@
 import React from "react";
+import git from "../assets/git.svg";
+import connect from "../assets/link.svg";
 
 function ProjectCard(props) {
   const { style, title, technologies, description, image, link } = props;
@@ -12,8 +14,20 @@ function ProjectCard(props) {
         className="flex flex-col cursor-pointer w-full h-full bg-black transition-all shadow-lg shadow-sky-500 rounded-3xl p-4"
         style={{ transform: "scale(0.98)" }}
       >
-        <div>
+        <div className="relative">
           <img src={image} alt={title} className="rounded-2xl h-40 w-full" />
+          {technologies[0].name !== "Corporate project" && (
+            <div className="flex absolute border border-zinc-800 top-1 right-1 align-middle justify-center bg-white p-1 rounded-lg opacity-60 hover:opacity-100">
+              <img
+                src={git}
+                className="h-8 w-8 rounded-3xl transform transition-transform duration-300 hover:scale-110 mr-2"
+              />
+              <img
+                src={connect}
+                className="h-8 w-8 rounded-xl transform transition-transform duration-300 hover:scale-110"
+              />
+            </div>
+          )}
         </div>
         <h3 className="text-sm md:text-base font-bold text-sky-300 mt-2">
           {title}
