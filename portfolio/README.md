@@ -1,70 +1,121 @@
-# Getting Started with Create React App
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+# Shyam Kumar Karuturi | Portfolio
 
-## Available Scripts
+Welcome to my personal portfolio project! This repository showcases my work as a  **Full Stack Web Developer** , highlighting my projects, skills, and professional experience.
 
-In the project directory, you can run:
+---
 
-### `npm start`
+## 🔗 Live Demo
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+[View Portfolio]()
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+---
 
-### `npm test`
+## 💻 Project Overview
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+This portfolio is designed to **showcase my skills, projects, and experience** in a clean and interactive way. Built with modern web technologies, it demonstrates my expertise in both frontend and backend development.
 
-### `npm run build`
+**Features:**
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+* **Projects Section:** Interactive cards displaying details about individual and corporate projects, with live links and GitHub repositories.
+* **Work Experience Timeline:** Animated timeline of professional experiences with detailed roles, responsibilities, and dates.
+* **Skills Section:** Dynamic skillsets highlighting technologies with hover effects.
+* **Responsive Design:** Fully responsive layout optimized for desktop, tablet, and mobile.
+* **Animations & Effects:** Smooth hover animations, card tilt effects, and interactive elements for engaging user experience.
+* **Galaxy Background Animation:** Three.js powered star animation for a visually appealing background.
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+---
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+## 🛠️ Technologies Used
 
-### `npm run eject`
+* **Frontend:** React, Tailwind CSS, Framer Motion, React Tilt, Three.js
+* **Other Tools:** Git, VSCode, npm/yarn, Chrome DevTools
 
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
+---
 
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+## 📂 Project Structure
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
+<pre class="overflow-visible!" data-start="1670" data-end="2194"><div class="contain-inline-size rounded-2xl relative bg-token-sidebar-surface-primary"><div class="sticky top-9"><div class="absolute end-0 bottom-0 flex h-9 items-center pe-2"><div class="bg-token-bg-elevated-secondary text-token-text-secondary flex items-center gap-4 rounded-sm px-2 font-sans text-xs"></div></div></div><div class="overflow-y-auto p-4" dir="ltr"><code class="whitespace-pre!"><span><span>portfolio/
+├── </span><span>public</span><span>/                 </span><span># Static files</span><span>
+├── src/
+│   ├── assets/             </span><span># Images, icons, SVGs</span><span>
+│   ├── components/         </span><span># Reusable React components</span><span>
+│   ├── exports/            </span><span># Project data, skills data, experience data</span><span>
+│   ├── pages/              </span><span># Pages (Projects, SkillSets, WorkExperience, etc.)</span><span>
+│   ├── styles/             </span><span># SCSS / CSS files</span><span>
+│   └── App.js              </span><span># Root component</span><span>
+├── package.json            </span><span># Project dependencies</span><span>
+└── README.md               </span><span># Project documentation</span><span>
+</span></span></code></div></div></pre>
 
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
+---
 
-## Learn More
+## 🚀 Installation & Setup
 
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
+1. **Clone the repository:**
 
-To learn React, check out the [React documentation](https://reactjs.org/).
+<pre class="overflow-visible!" data-start="2258" data-end="2326"><div class="contain-inline-size rounded-2xl relative bg-token-sidebar-surface-primary"><div class="sticky top-9"><div class="absolute end-0 bottom-0 flex h-9 items-center pe-2"><div class="bg-token-bg-elevated-secondary text-token-text-secondary flex items-center gap-4 rounded-sm px-2 font-sans text-xs"></div></div></div><div class="overflow-y-auto p-4" dir="ltr"><code class="whitespace-pre! language-bash"><span><span>git </span><span>clone</span><span> https://github.com/shyamkaruturi/portfolio.git
+</span></span></code></div></div></pre>
 
-### Code Splitting
+2. **Navigate to project folder:**
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
+<pre class="overflow-visible!" data-start="2363" data-end="2387"><div class="contain-inline-size rounded-2xl relative bg-token-sidebar-surface-primary"><div class="sticky top-9"><div class="absolute end-0 bottom-0 flex h-9 items-center pe-2"><div class="bg-token-bg-elevated-secondary text-token-text-secondary flex items-center gap-4 rounded-sm px-2 font-sans text-xs"></div></div></div><div class="overflow-y-auto p-4" dir="ltr"><code class="whitespace-pre! language-bash"><span><span>cd</span><span> portfolio
+</span></span></code></div></div></pre>
 
-### Analyzing the Bundle Size
+3. **Install dependencies:**
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
+<pre class="overflow-visible!" data-start="2418" data-end="2459"><div class="contain-inline-size rounded-2xl relative bg-token-sidebar-surface-primary"><div class="sticky top-9"><div class="absolute end-0 bottom-0 flex h-9 items-center pe-2"><div class="bg-token-bg-elevated-secondary text-token-text-secondary flex items-center gap-4 rounded-sm px-2 font-sans text-xs"></div></div></div><div class="overflow-y-auto p-4" dir="ltr"><code class="whitespace-pre! language-bash"><span><span>npm install
+</span><span># or</span><span>
+yarn install
+</span></span></code></div></div></pre>
 
-### Making a Progressive Web App
+4. **Run the project locally:**
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
+<pre class="overflow-visible!" data-start="2493" data-end="2530"><div class="contain-inline-size rounded-2xl relative bg-token-sidebar-surface-primary"><div class="sticky top-9"><div class="absolute end-0 bottom-0 flex h-9 items-center pe-2"><div class="bg-token-bg-elevated-secondary text-token-text-secondary flex items-center gap-4 rounded-sm px-2 font-sans text-xs"></div></div></div><div class="overflow-y-auto p-4" dir="ltr"><code class="whitespace-pre! language-bash"><span><span>npm start
+</span><span># or</span><span>
+yarn start
+</span></span></code></div></div></pre>
 
-### Advanced Configuration
+5. **Open in browser:**
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
+<pre class="overflow-visible!" data-start="2556" data-end="2585"><div class="contain-inline-size rounded-2xl relative bg-token-sidebar-surface-primary"><div class="sticky top-9"><div class="absolute end-0 bottom-0 flex h-9 items-center pe-2"><div class="bg-token-bg-elevated-secondary text-token-text-secondary flex items-center gap-4 rounded-sm px-2 font-sans text-xs"></div></div></div><div class="overflow-y-auto p-4" dir="ltr"><code class="whitespace-pre!"><span><span>http:</span><span>//localhost:3000</span><span>
+</span></span></code></div></div></pre>
 
-### Deployment
+---
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
+## 🎨 Customization
 
-### `npm run build` fails to minify
+* **Add Projects:** Update `src/exports/Projects.js` with project details, images, and links.
+* **Add Skills:** Update `src/exports/Skills.js` with new technologies and icons.
+* **Update Experience:** Edit `src/exports/Experience.js` to reflect your professional timeline.
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+---
+
+## 📚 Learning Highlights
+
+* Mastered **React** component composition and hooks for state management.
+* Implemented **Framer Motion** for smooth animations.
+* Learned **Three.js** for interactive 3D backgrounds.
+* Applied responsive design using  **Tailwind CSS** .
+* Structured project for  **scalability and modularity** .
+
+---
+
+## 👨‍💻 Author
+
+**Shyam Kumar Karuturi**
+
+* Email: [shyamkumarkaruturi8100@gmail.com]()
+* LinkedIn: [https://www.linkedin.com/in/shyam-kumar-karuturi/](https://www.linkedin.com/in/shyam-kumar-karuturi/)
+
+---
+
+## ⭐ Contributing
+
+Feel free to  **fork this repository** , submit  **issues** , or create  **pull requests** . Contributions to improve UI/UX, add new features, or optimize performance are welcome!
+
+---
+
+## 📜 License
+
+This project is **open source** and available under the MIT License.
