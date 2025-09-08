@@ -119,6 +119,7 @@ function Projects() {
                           description={project.description}
                           image={project.image}
                           link={project.link}
+                          gitLink={project.gitLink}
                         />
                       </div>
                     </motion.div>
