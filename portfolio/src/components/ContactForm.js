@@ -1,4 +1,4 @@
-import React, { useState, useRef, useEffect, useCallback } from "react";
+import React, { useState, useRef, useCallback } from "react";
 import emailjs from "@emailjs/browser";
 import "../styles/ContactForm.scss";
 
