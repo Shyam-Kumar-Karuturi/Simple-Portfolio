@@ -242,6 +242,7 @@ const Projects = [
       The system is built with enabling efficient management of day-to-day activities and enhancing the overall customer experience.`,
     image: restaurantImage,
     link: "",
+    gitLink: ""
   },
   {
     title: "Food Ordering Management System",

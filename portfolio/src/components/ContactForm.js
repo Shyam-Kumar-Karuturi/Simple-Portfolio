@@ -1,204 +1,166 @@
-import React, { useState, useRef, useEffect } from "react";
+import React, { useState, useRef, useCallback } from "react";
 import emailjs from "@emailjs/browser";
 import "../styles/ContactForm.scss";
 
-function ContactForm() {
-  const form = useRef(null);
-  const [displayNotification, setDisplayNotification] = useState(false);
-  const [displayError, setDisplayError] = useState(false);
-  const [emailError, setEmailError] = useState(false);
-  const [name, setName] = useState("Anonymous");
-  const [disableSubmitButton, setDisableSubmitButton] = useState(false);
+const NOTIFICATION_TIMEOUT = 5000;
+const EMAIL_REGEX = /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/;
 
-  const sendEmail = (e) => {
-    setDisableSubmitButton(true);
+function ContactForm() {
+  const formRef = useRef(null);
+  const [status, setStatus] = useState({ type: "", message: "" });
+  const [disableSubmit, setDisableSubmit] = useState(false);
+  const [emailError, setEmailError] = useState(false);
+
+  const showNotification = useCallback((type, message) => {
+    setStatus({ type, message });
+    setTimeout(() => setStatus({ type: "", message: "" }), NOTIFICATION_TIMEOUT);
+  }, []);
+
+  const sendEmail = async (e) => {
     e.preventDefault();
-    if (form.current) {
-      const emailInput = form.current.elements.namedItem("mail_id");
-      const firstName = form.current.elements.namedItem("first_name");
-      const lastName = form.current.elements.namedItem("last_name");
-      if (firstName.value + lastName.value !== "") {
-        setName(firstName.value + " " + lastName.value);
-      }
-      const email = emailInput.value;
-      const emailRegex = /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/;
-      if (!emailRegex.test(email)) {
-        setEmailError(true);
-        return;
-      }
-      emailjs
-        .sendForm(
-          "karuturi's_gmail",
-          "template_u42lte1",
-          form.current,
-          "nswUnlqvc0CrlFt3K"
-        )
-        .then(
-          () => {
-            setEmailError(false);
-            setDisplayError(false);
-            setDisplayNotification(true);
-            form.current.reset();
-          },
-          (error) => {
-            setDisplayNotification(false);
-            setDisplayError(true);
-          }
-        );
+    setDisableSubmit(true);
+
+    if (!formRef.current) return;
+
+    const formData = new FormData(formRef.current);
+    const firstName = formData.get("first_name")?.trim();
+    const lastName = formData.get("last_name")?.trim();
+    const email = formData.get("mail_id")?.trim();
+    const fullName = `${firstName} ${lastName}`.trim() || "Anonymous";
+
+    // Validate email
+    if (!EMAIL_REGEX.test(email)) {
+      setEmailError(true);
+      setDisableSubmit(false);
+      return;
+    }
+    setEmailError(false);
+
+    try {
+      await emailjs.sendForm(
+        "karuturi's_gmail",
+        "template_u42lte1",
+        formRef.current,
+        "nswUnlqvc0CrlFt3K"
+      );
+      showNotification("success", `Thank you, ${fullName}! Your message has been sent.`);
+      formRef.current.reset();
+    } catch (error) {
+      showNotification("error", "Something went wrong! Please try again later.");
+    } finally {
+      setDisableSubmit(false);
     }
   };
 
-  useEffect(() => {
-    let timeout;
-    if (displayNotification) {
-      timeout = setTimeout(() => {
-        setDisplayNotification(false);
-      }, 5000); // Set the timeout to 5 seconds (5000 milliseconds)
-    }
-    setDisableSubmitButton(false);
-    return () => clearTimeout(timeout);
-  }, [displayNotification]);
-
-  useEffect(() => {
-    let timeout;
-    if (displayError) {
-      timeout = setTimeout(() => {
-        setDisplayError(false);
-      }, 5000); // Set the timeout to 5 seconds (5000 milliseconds)
-    }
-    setDisableSubmitButton(false);
-    return () => clearTimeout(timeout);
-  }, [displayError]);
-
   return (
-    <>
-      <div className="w-full bg-transparent transition-all rounded-2xl">
-        <div
-          className="flex flex-col h-full bg-transparent transition-all rounded-3xl w-full p-2 project-card"
-          style={{ transform: "scale(0.985)" }}
-        >
-          <div>
-            <div className="fixed inset-0 flex items-end justify-center px-4 py-6 pointer-events-none sm:p-20 sm:items-end sm:justify-end z-50">
-              {/* Notification */}
-              <div
-                className={`${
-                  displayNotification ? "opacity-100" : "opacity-0"
-                } transition-opacity duration-1000 ease-in-out bg-white rounded-lg shadow-md p-2 max-w-md w-fit sm:w-auto absolute top-0 m-4`}
+    <div className="w-full bg-transparent transition-all rounded-2xl">
+      <div
+        className="flex flex-col h-full bg-transparent transition-all rounded-3xl w-full p-2 project-card"
+        style={{ transform: "scale(0.985)" }}
+      >
+        {/* Notification */}
+        {status.type && (
+          <div className="fixed inset-0 flex items-end justify-center px-4 py-6 pointer-events-none sm:p-20 sm:items-end sm:justify-end z-50">
+            <div
+              className={`transition-opacity duration-700 ease-in-out rounded-lg shadow-md p-3 max-w-md w-fit sm:w-auto absolute top-0 m-4 ${status.type === "success" ? "bg-white" : "bg-red-700"
+                }`}
+            >
+              <p
+                className={`text-sm leading-5 font-medium ${status.type === "success" ? "text-gray-900" : "text-white"
+                  }`}
               >
-                <div className="flex items-center">
-                  <div className="ml-3">
-                    <p className="text-sm leading-5 font-medium text-gray-900">
-                      {name},
-                    </p>
-                    <p className="mt-1 text-sm leading-5 text-gray-500">
-                      Thank you! Your message has been received successfully.
-                    </p>
-                    <p className="mt-1 text-sm leading-5 text-gray-500">
-                      Will get back to you, as soon as possible.
-                    </p>
-                  </div>
-                </div>
-              </div>
-              {/* Error */}
-              <div
-                className={`${
-                  displayError ? "opacity-100" : "opacity-0"
-                } transition-opacity duration-1000 ease-in-out bg-red-700 rounded-lg shadow-md p-2 max-w-md w-fit sm:w-auto absolute top-0 m-4`}
-              >
-                <div className="flex items-center">
-                  <div className="ml-3">
-                    <p className="mt-1 text-sm leading-5 text-white">
-                      Something went wrong! Please try after sometime.
-                    </p>
-                  </div>
-                </div>
-              </div>
+                {status.message}
+              </p>
             </div>
           </div>
-          <div className="w-full absolute md:p-4 flex flex-col">
-            <h1 className="text-gray-400 text-3xl dialog comic title w-fit">
-              Drop a message :
-            </h1>
-            <div>
-              <form ref={form} onSubmit={sendEmail}>
-                <div className="w-full self-center">
-                  <div className="flex flex-col gap-y-8 py-4 w-full mt-3">
-                    <div className="flex flex-col md:flex-row justify-start space-y-8 md:space-y-0 md:space-x-8">
-                      <div className="input_wrap w-full md:w-1/2">
-                        <input
-                          type="text"
-                          className="text-cyan-100 border-2 border-purple-800 px-6 py-4 bg-transparent w-full cus-field"
-                          name="first_name"
-                          required
-                        />
-                        <label>First Name*</label>
-                      </div>
-                      <div className="input_wrap w-full md:w-1/2">
-                        <input
-                          type="text"
-                          className="text-cyan-100 border-2 border-purple-800 px-6 py-4 bg-transparent w-full cus-field"
-                          name="last_name"
-                          required
-                        />
-                        <label>Last Name*</label>
-                      </div>
-                    </div>
-                    <div className="input_wrap">
-                      <input
-                        type="text"
-                        className={`text-cyan-100 border-2 border-purple-800 px-6 py-4 bg-transparent w-full cus-field ${
-                          emailError ? "border-red-500" : ""
-                        }`}
-                        name="mail_id"
-                        required
-                      />
-                      <label>Mail ID*</label>
-                      {emailError && (
-                        <p className="text-red-500">
-                          Please enter a valid email address
-                        </p>
-                      )}
-                    </div>
-                    <div className="input_wrap">
-                      <input
-                        type="text"
-                        className="text-cyan-100 border-2 border-purple-800 px-6 py-4 bg-transparent w-full cus-field"
-                        name="subject"
-                        required
-                      />
-                      <label>Subject Line*</label>
-                    </div>
-                    <div className="input_wrap">
-                      <textarea
-                        type="text"
-                        className="text-cyan-100 border-2 border-purple-800 px-6 py-4 bg-transparent w-full h-24 cus-field"
-                        name="message"
-                        required
-                      />
-                      <label>Message*</label>
-                    </div>
-                    <div className="flex flex-row cus-btn justify-between items-center">
-                      <button
-                        type="submit"
-                        style={{
-                          height: "3em",
-                          cursor: disableSubmitButton
-                            ? "not-allowed"
-                            : "pointer",
-                        }}
-                        disabled={disableSubmitButton}
-                      >
-                        SEND
-                      </button>
-                    </div>
-                  </div>
+        )}
+
+        {/* Contact Form */}
+        <div className="w-full absolute md:p-4 flex flex-col">
+          <h1 className="text-gray-400 text-3xl dialog comic title w-fit">
+            Drop a message :
+          </h1>
+          <form ref={formRef} onSubmit={sendEmail}>
+            <div className="flex flex-col gap-y-8 py-4 w-full mt-3">
+              {/* Name Fields */}
+              <div className="flex flex-col md:flex-row justify-start space-y-8 md:space-y-0 md:space-x-8">
+                <div className="input_wrap w-full md:w-1/2">
+                  <input
+                    type="text"
+                    name="first_name"
+                    required
+                    className="text-cyan-100 border-2 border-purple-800 px-6 py-4 bg-transparent w-full cus-field"
+                  />
+                  <label>First Name*</label>
                 </div>
-              </form>
+                <div className="input_wrap w-full md:w-1/2">
+                  <input
+                    type="text"
+                    name="last_name"
+                    required
+                    className="text-cyan-100 border-2 border-purple-800 px-6 py-4 bg-transparent w-full cus-field"
+                  />
+                  <label>Last Name*</label>
+                </div>
+              </div>
+
+              {/* Email Field */}
+              <div className="input_wrap">
+                <input
+                  type="text"
+                  name="mail_id"
+                  required
+                  className={`text-cyan-100 border-2 px-6 py-4 bg-transparent w-full cus-field ${emailError ? "border-red-500" : "border-purple-800"
+                    }`}
+                />
+                <label>Mail ID*</label>
+                {emailError && (
+                  <p className="text-red-500 text-sm mt-1">
+                    Please enter a valid email address
+                  </p>
+                )}
+              </div>
+
+              {/* Subject */}
+              <div className="input_wrap">
+                <input
+                  type="text"
+                  name="subject"
+                  required
+                  className="text-cyan-100 border-2 border-purple-800 px-6 py-4 bg-transparent w-full cus-field"
+                />
+                <label>Subject Line*</label>
+              </div>
+
+              {/* Message */}
+              <div className="input_wrap">
+                <textarea
+                  type="text"
+                  name="message"
+                  required
+                  className="text-cyan-100 border-2 border-purple-800 px-6 py-4 bg-transparent w-full h-24 cus-field"
+                />
+                <label>Message*</label>
+              </div>
+
+              {/* Submit Button */}
+              <div className="flex flex-row cus-btn justify-between items-center">
+                <button
+                  type="submit"
+                  disabled={disableSubmit}
+                  className={`px-6 py-2 rounded-md transition ${disableSubmit
+                    ? "bg-gray-600 cursor-not-allowed"
+                    : "bg-purple-700 hover:bg-purple-800 cursor-pointer"
+                    }`}
+                >
+                  {disableSubmit ? "SENDING..." : "SEND"}
+                </button>
+              </div>
             </div>
-          </div>
+          </form>
         </div>
       </div>
-    </>
+    </div>
   );
 }
 

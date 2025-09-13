@@ -21,7 +21,7 @@ const About = () => {
                 {" "}
                 <div className="flex">👋🏻</div>
                 <a
-                  href="https://www.linkedin.com/in/shyam-kumar-karuturi-0512931b0/"
+                  href="https://www.linkedin.com/in/shyam-kumar-karuturi"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="ml-2 self-end"
