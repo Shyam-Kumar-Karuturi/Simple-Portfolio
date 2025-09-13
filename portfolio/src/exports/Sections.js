@@ -1,6 +1,3 @@
-// import NavigationIcons from "./exports/NavigationIcons";
-// import Pages from "./Pages"
-
 import NavigationIcons from "./NavigationIcons";
 import Pages from "./Pages";
 
