@@ -68,9 +68,9 @@ const Projects = () => {
         <h1>Projects :</h1>
       </header>
 
-      <div className="w-full flex flex-col h-[calc(100vh-64px)]">
+      <div className="w-full flex flex-col h-[calc(90vh-64px)]">
         <div className="h-full flex flex-wrap justify-center items-center">
-          <div className="relative flex flex-row h-5/6 w-full justify-between">
+          <div className="relative flex flex-row h-full w-full justify-between">
             {/* Previous Arrow */}
             <button disabled={visibleProjects[0] === 0}>
               <img
