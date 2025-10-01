@@ -258,7 +258,7 @@ ul {
 }
 
 #timeline ul li:nth-child(odd) .cont:after {
-  border-color: transparent #222223;
+  border-color: transparent;
   top: 50%;
   left: -9px;
   -webkit-transform: translate(0, -50%);
@@ -266,7 +266,7 @@ ul {
 }
 
 #timeline ul li:nth-child(even) .cont:after {
-  border-color: transparent #222223;
+  border-color: transparent;
   top: 50%;
   right: -9px;
   -webkit-transform: translate(0, -50%);
@@ -343,7 +343,7 @@ ul {
   }
 
   #timeline ul li:nth-child(even) .cont:after {
-    border-color: transparent #222223;
+    border-color: transparent;
     top: 50%;
     left: -9px;
     -webkit-transform: translate(0, -50%);

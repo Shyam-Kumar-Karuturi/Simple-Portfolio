@@ -10,7 +10,7 @@ function Section({ section }) {
       <div className="absolute w-full h-full bg-black">
         <Pages.GalaxyAnimation />
       </div>
-      <div className={`${section.name === "about" ? "absolute" : ""} top-0 left-0 p-4`}>
+      <div className={`${section.name === "about" ? "absolute" : ""} w-full top-0 left-0 p-4`}>
         <Component />
       </div>
     </section>
