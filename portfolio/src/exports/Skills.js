@@ -22,6 +22,10 @@ const SkillsData = [
         icon: Icons.angularIcon,
       },
       {
+        name: "FastAPI",
+        icon: Icons.fastapiIcon,
+      },
+      {
         name: "Ionic",
         icon: Icons.ionicIcon,
       },
@@ -125,10 +129,14 @@ const SkillsData = [
         name: "Postman",
         icon: Icons.postmanIcon,
       },
-      // {
-      //     'name': 'Kubernetes',
-      //     'icon': Icons.kubernetesIcon
-      // },
+      {
+        name: "Kubernetes",
+        icon: Icons.kubernetesIcon,
+      },
+      {
+        name: "Jira",
+        icon: Icons.jiraIcon,
+      },
       // {
       //     'name': 'AWS',
       //     'icon': Icons.awsIcon

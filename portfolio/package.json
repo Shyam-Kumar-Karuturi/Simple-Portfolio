@@ -14,6 +14,7 @@
     "lottie-web": "^5.13.0",
     "react": "^19.1.1",
     "react-dom": "^19.1.1",
+    "react-loading-indicators": "^1.0.1",
     "react-parallax-tilt": "^1.7.308",
     "react-scripts": "5.0.1",
     "sass": "^1.77.8",

@@ -2,6 +2,7 @@
 import reactIcon from "../assets/react-icon.svg";
 import reactNativeIcon from "../assets/react-native-icon.svg";
 import djangoIcon from "../assets/django-icon.svg";
+import fastapiIcon from "../assets/fastapi.svg";
 import angularIcon from "../assets/angular-icon.svg";
 import ionicIcon from "../assets/ionic-icon.png";
 import bootstrapIcon from "../assets/bootstrap-icon.svg";
@@ -24,6 +25,8 @@ import cloudComputingIcon from "../assets/cloud-computing-icon.png";
 import dockerIcon from "../assets/docker-icon.svg";
 import gitIcon from "../assets/git-icon.svg";
 import postmanIcon from "../assets/postman-icon.png";
+import kubernetesIcon from "../assets/kubernetes-icon.webp";
+import jiraIcon from "../assets/jira-icon.svg";
 
 // Programming Methodologies Icons
 import dsaIcon from "../assets/dsa-icon.png";
@@ -36,6 +39,7 @@ const icons = {
   reactIcon,
   reactNativeIcon,
   djangoIcon,
+  fastapiIcon,
   angularIcon,
   ionicIcon,
   bootstrapIcon,
@@ -52,6 +56,8 @@ const icons = {
   sqlite3Icon,
   cloudComputingIcon,
   dockerIcon,
+  kubernetesIcon,
+  jiraIcon,
   gitIcon,
   postmanIcon,
   dsaIcon,

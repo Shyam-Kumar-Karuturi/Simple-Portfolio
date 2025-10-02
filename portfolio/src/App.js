@@ -6,23 +6,16 @@ import Section from "./components/Section";
 import SectionsData from "./exports/Sections";
 import BubbleEffect from "./components/BubbleEffect";
 import "./App.css";
-import Loader from "./components/Loader";
+import { useLoader } from "./contexts/LoaderContext";
+import { Atom } from "react-loading-indicators";
+import Preloader from "./components/PreLoader";
 
 function App() {
   const [activeSection, setActiveSection] = useState("about");
-  const [loading, setLoading] = useState(true);
+  const { isLoaded } = useLoader(); // centralized loader state
 
   useEffect(() => {
-    // Simulate loading (you can replace with actual data/image loading checks)
-    const timer = setTimeout(() => {
-      setLoading(false);
-    }, 1500);
-
-    return () => clearTimeout(timer);
-  }, []);
-
-  useEffect(() => {
-    if (!loading) {
+    if (isLoaded) {
       const elements = {
         navigateItems: $(".js--navigate-items"),
       };
@@ -52,13 +45,28 @@ function App() {
         $.scrollify.destroy();
       };
     }
-  }, [loading]);
+  }, [isLoaded]);
 
-  if (loading) {
-    return <Loader />
+  // Show loader until 3D models are fully loaded
+  if (!isLoaded) {
+    return (
+      <>
+      {/* Preload 3D assets */}
+      <Preloader />
+      <div className="flex items-center justify-center h-screen bg-black">
+        <Atom
+          color={["#b53939", "#7739b5", "#2e55d7ff", "#bba122ff"]} // loader colors
+          size="large"
+          text="Loading..."
+          textColor="#ffffff"
+        />
+      </div>
+      </>
+    );
   }
 
   return (
+  <>
     <div className="app-container">
       <nav className="section-navigate js--navigate">
         <ul className="flex flex-col items-center section-navigate__items js--navigate-items">
@@ -66,10 +74,11 @@ function App() {
             <li key={index} className="section-navigate__item">
               <a
                 href={`#${section.panelSection.toLowerCase()}`}
-                className={`section-navigate__link js--navigate-link ${activeSection === section.panelSection.toLowerCase()
-                  ? "is--active"
-                  : ""
-                  }`}
+                className={`section-navigate__link js--navigate-link ${
+                  activeSection === section.panelSection.toLowerCase()
+                    ? "is--active"
+                    : ""
+                }`}
               >
                 {activeSection === section.panelSection.toLowerCase() && (
                   <BubbleEffect
@@ -90,6 +99,7 @@ function App() {
         ))}
       </div>
     </div>
+  </>
   );
 }
 
