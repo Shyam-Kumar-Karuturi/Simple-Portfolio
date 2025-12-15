@@ -1,8 +1,8 @@
 import { useEffect } from "react";
-import { useLoader } from "../contexts/LoaderContext";
+import { useLoader } from "../../contexts/LoaderContext";
 import { useGLTF, useTexture } from "@react-three/drei";
-import portalGLB from "../models/portal.glb";
-import bakedPortal from "../models/baked.jpg";
+import portalGLB from "../../models/portal.glb";
+import bakedPortal from "../../models/baked.jpg";
 
 export default function Preloader() {
   const { setIsLoaded } = useLoader();
@@ -14,7 +14,6 @@ export default function Preloader() {
 
     // Simulate loading time for main content
     const timer = setTimeout(() => setIsLoaded(true), 1000);
-    console.log("Models Preloaded!")
 
     return () => clearTimeout(timer);
   }, [setIsLoaded]);

@@ -8,16 +8,16 @@ import {
 import * as THREE from "three";
 import { useFrame, extend } from "@react-three/fiber";
 
-import portalVertexShader from "../shaders/portal/vertex.js";
-import portalFragmentShader from "../shaders/portal/fragment.js";
-import portalGLB from "../models/portal.glb";
-import bakedPortal from "../models/baked.jpg";
+import portalVertexShader from "../../shaders/portal/vertex.js";
+import portalFragmentShader from "../../shaders/portal/fragment.js";
+import portalGLB from "../../models/portal.glb";
+import bakedPortal from "../../models/baked.jpg";
 
 import AstronautFlying from "./AstronautFlying.jsx";
-import { astronaut } from "../exports/3DModels.js";
-import linkedInIcon from "../assets/linkedin.svg";
-import gmail from "../assets/gmail.svg";
-import git from "../assets/git.png";
+import { astronaut } from "../../constants/3DModels.js";
+import linkedInIcon from "../../assets/icons/social/linkedin.svg";
+import gmail from "../../assets/icons/social/gmail.svg";
+import git from "../../assets/git.png";
 import Bubble3D from "./Bubble3d.js";
 import { useEffect, useRef, useState, useCallback, useMemo } from "react";
 

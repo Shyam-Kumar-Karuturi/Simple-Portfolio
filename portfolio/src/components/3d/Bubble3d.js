@@ -89,13 +89,11 @@ export default function Bubble3D({ icon, link, position = [0, 1, 0], size = 1, c
     e.stopPropagation();
     // important: set cursor on canvas DOM element, not body
     if (gl?.domElement) gl.domElement.style.cursor = "pointer";
-    console.log("pointer over bubble");
   };
 
   const handlePointerOut = (e) => {
     e.stopPropagation();
     if (gl?.domElement) gl.domElement.style.cursor = "auto";
-    console.log("pointer out bubble");
   };
 
   return (
@@ -126,8 +124,8 @@ export default function Bubble3D({ icon, link, position = [0, 1, 0], size = 1, c
           transmission={1}          // glass-like transparency
           thickness={0.5}           // bubble thickness
         />
-        </mesh>
-        <mesh>
+      </mesh>
+      <mesh>
         {/* Rim light effect */}
         <shaderMaterial
           attach="material"
@@ -161,11 +159,11 @@ export default function Bubble3D({ icon, link, position = [0, 1, 0], size = 1, c
       </mesh>
 
       {/* Icon inside bubble */}
-      <sprite 
+      <sprite
         scale={[size * 1.2, size * 1.2, 1]}
-        >
-        <spriteMaterial 
-          map={texture} 
+      >
+        <spriteMaterial
+          map={texture}
           transparent
           depthWrite={false}  // don’t block other objects
           depthTest={false}   // ignore bubble depth

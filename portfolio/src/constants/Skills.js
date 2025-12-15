@@ -1,4 +1,4 @@
-import Icons from "../exports/Icons";
+import Icons from "./Icons";
 
 const SkillsData = [
   {

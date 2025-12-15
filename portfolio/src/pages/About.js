@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState, useCallback } from "react";
 import Intro3DSection from "./Intro3DModels";
 import { Player } from "@lordicon/react/dist/player.js";
-import Scroll from "../assets/Scroll.json";
+import Scroll from "../assets/animations/Scroll.json";
 
 const ICON_SIZES = {
   large: 132,

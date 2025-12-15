@@ -2,7 +2,7 @@ import React, { Suspense } from "react";
 import { Canvas } from "@react-three/fiber";
 import { OrbitControls } from "@react-three/drei";
 
-import { yellowSaturnPlanet, redMercuryPlanet, goldMarsPlanet } from "../exports/3DModels";
+import { yellowSaturnPlanet, redMercuryPlanet, goldMarsPlanet } from "../../constants/3DModels";
 import FloatingModel from "./FloatingModel";
 
 const SpaceBackground = () => {
@@ -29,7 +29,7 @@ const SpaceBackground = () => {
             basePosition={[-4, -2, -6]}
             wanderRadius={2}
           />
-                    <FloatingModel
+          <FloatingModel
             fbxPath={goldMarsPlanet}
             scale={0.004}
             basePosition={[0, 0, -4]}

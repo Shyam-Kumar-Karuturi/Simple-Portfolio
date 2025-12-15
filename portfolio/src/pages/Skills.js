@@ -1,5 +1,5 @@
 import React from "react";
-import SkillSets from "../components/SkillSets";
+import SkillSets from "../components/ui/SkillSets";
 
 function Skills() {
   return (

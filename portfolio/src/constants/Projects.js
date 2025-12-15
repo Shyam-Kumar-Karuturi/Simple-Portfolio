@@ -1,16 +1,16 @@
-import MIS from "../assets/MIS.jpg";
-import PTMS from "../assets/PMS.png";
-import TVMS from "../assets/TVMS.jpeg";
-import SICD from "../assets/SICD.jpeg";
-import SLR from "../assets/SLR.jpg";
-import portfolio from "../assets/portfolio.webp";
-import restaurantImage from "../assets/restaurant.jpg";
-import FOMS from "../assets/FOMS.jpeg";
-import RBCB from "../assets/RBCB.png";
+import MIS from "../assets/images/projects/MIS.jpg";
+import PTMS from "../assets/images/projects/PMS.png";
+import TVMS from "../assets/images/projects/TVMS.jpeg";
+import SICD from "../assets/images/projects/SICD.jpeg";
+import SLR from "../assets/images/projects/SLR.jpg";
+import portfolio from "../assets/images/projects/portfolio.webp";
+import restaurantImage from "../assets/images/projects/restaurant.jpg";
+import FOMS from "../assets/images/projects/FOMS.jpeg";
+import RBCB from "../assets/images/projects/RBCB.png";
 
-import Clones from "../assets/Clone-apps.png";
+import Clones from "../assets/images/projects/Clone-apps.png";
 
-import Taskier from "../assets/Taskier.jpg";
+import Taskier from "../assets/images/projects/Taskier.jpg";
 
 const Projects = [
   {

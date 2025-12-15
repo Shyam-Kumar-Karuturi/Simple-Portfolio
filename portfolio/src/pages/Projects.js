@@ -1,13 +1,13 @@
-import React, { useState, useEffect, useCallback } from "react";
+import React, { useState, useEffect, useCallback, useMemo } from "react";
 import { motion } from "framer-motion";
 import Tilt from "react-parallax-tilt";
 
-import ProjectCard from "../components/ProjectCard";
+import ProjectCard from "../components/ui/ProjectCard";
 
-import backwardArrow from "../assets/backwardArrow.svg";
-import forwardArrow from "../assets/forwardArrow.svg";
+import backwardArrow from "../assets/icons/ui/backwardArrow.svg";
+import forwardArrow from "../assets/icons/ui/forwardArrow.svg";
 
-import projectsData from "../exports/Projects";
+import projectsData from "../constants/Projects";
 
 const Projects = () => {
   const fadeInParams = {
@@ -43,19 +43,23 @@ const Projects = () => {
     return () => window.removeEventListener("resize", handleResize);
   }, [getCardsToShow]);
 
-  const fadeIn = ({ direction, type, delay, duration }) => ({
-    hidden: {
-      x: direction === "left" ? 100 : direction === "right" ? -100 : 0,
-      y: direction === "up" ? 100 : direction === "down" ? -100 : 0,
-      opacity: 0,
-    },
-    show: {
-      x: 0,
-      y: 0,
-      opacity: 1,
-      transition: { type, delay, duration, ease: "easeOut" },
-    },
-  });
+  const fadeIn = useMemo(
+    () =>
+      ({ direction, type, delay, duration }) => ({
+        hidden: {
+          x: direction === "left" ? 100 : direction === "right" ? -100 : 0,
+          y: direction === "up" ? 100 : direction === "down" ? -100 : 0,
+          opacity: 0,
+        },
+        show: {
+          x: 0,
+          y: 0,
+          opacity: 1,
+          transition: { type, delay, duration, ease: "easeOut" },
+        },
+      }),
+    []
+  );
 
   const cardWidth = "90%";
   const cardHeight = "calc(100% - 40px)";
@@ -126,9 +130,9 @@ const Projects = () => {
                 src={forwardArrow}
                 alt="next"
                 className={`max-w-12 ${visibleProjects[visibleProjects.length - 1] ===
-                    projectsData.length - 1
-                    ? "opacity-40"
-                    : ""
+                  projectsData.length - 1
+                  ? "opacity-40"
+                  : ""
                   }`}
                 onClick={() =>
                   setVisibleProjects(visibleProjects.map((i) => i + 1))

@@ -1,5 +1,5 @@
 import React from "react";
-import experienceData from "../exports/Experience";
+import experienceData from "../constants/Experience";
 import "../styles/ExperienceTimeline.scss";
 
 function WorkExperience() {

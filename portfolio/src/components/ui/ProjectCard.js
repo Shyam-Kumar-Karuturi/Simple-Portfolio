@@ -1,6 +1,6 @@
 import React from "react";
-import gitIcon from "../assets/git.svg";
-import connectIcon from "../assets/link.svg";
+import gitIcon from "../../assets/git.svg";
+import connectIcon from "../../assets/icons/ui/link.svg";
 
 const CORPORATE_PROJECT = "Corporate project";
 
@@ -31,6 +31,7 @@ function ProjectCard({
           <img
             src={image}
             alt={title}
+            loading="lazy"
             className="rounded-2xl h-40 w-full object-cover transition-transform duration-300 group-hover:scale-105"
           />
 
@@ -111,4 +112,4 @@ function ProjectCard({
   );
 }
 
-export default ProjectCard;
+export default React.memo(ProjectCard);

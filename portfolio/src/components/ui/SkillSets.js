@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import Technologies from "../components/Technologies";
-import SkillsData from "../exports/Skills";
+import Technologies from "./Technologies";
+import SkillsData from "../../constants/Skills";
 
 function SkillSets() {
   const [hoveredSkillSet, setHoveredSkillSet] = useState(null);

@@ -1,6 +1,6 @@
 import React, { useState, useRef, useCallback } from "react";
 import emailjs from "@emailjs/browser";
-import "../styles/ContactForm.scss";
+import "../../styles/ContactForm.scss";
 
 const NOTIFICATION_TIMEOUT = 5000;
 const EMAIL_REGEX = /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/;

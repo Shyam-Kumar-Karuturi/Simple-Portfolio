@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState, useCallback } from "react";
+import React, { useEffect, useRef, useState, useCallback } from "react";
 import { Player } from "@lordicon/react/dist/player.js";
 
 import "../styles/BubbleEffect.css";
@@ -70,4 +70,4 @@ function BubbleEffect({ isActive, setActiveSection, label, icon }) {
   );
 }
 
-export default BubbleEffect;
+export default React.memo(BubbleEffect);

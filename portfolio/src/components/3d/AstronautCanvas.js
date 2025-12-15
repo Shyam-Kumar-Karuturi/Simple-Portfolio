@@ -2,7 +2,7 @@ import React, { Suspense, useRef } from "react";
 import { Canvas, useFrame } from "@react-three/fiber";
 import { useFBX } from "@react-three/drei";
 import { motion } from "framer-motion";
-import { astronaut } from "../exports/3DModels";
+import { astronaut } from "../../constants/3DModels";
 
 // Astronaut drifting motion (inside its own canvas)
 const AstronautFlying = ({ fbxPath, scale = 0.01 }) => {

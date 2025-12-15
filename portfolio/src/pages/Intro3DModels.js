@@ -1,6 +1,6 @@
 import React, { Suspense, useRef } from "react";
 import { Canvas } from "@react-three/fiber";
-import Portal from "../components/Portal";
+import Portal from "../components/3d/Portal";
 
 const Intro3DSection = () => {
   const wrapperRef = useRef(null);
