@@ -83,7 +83,7 @@ export default function Portal() {
         link: "https://www.linkedin.com/in/shyam-kumar-karuturi",
         position: [1, 1.5, 1.5],
         size: 0.275,
-        color: "#fafa57ff",
+        color: "#fafa57",
       },
       {
         icon: gmail,
@@ -91,7 +91,7 @@ export default function Portal() {
         link: "mailto:shyamkumarkaruturi8100@gmail.com",
         position: [-1, 1.25, 1.5],
         size: 0.275,
-        color: "#fafa57ff",
+        color: "#fafa57",
       },
       {
         icon: git,
@@ -99,7 +99,7 @@ export default function Portal() {
         link: "https://github.com/Shyam-Kumar-Karuturi",
         position: [0.75, 1, -0.75],
         size: 0.3,
-        color: "#5f4ceeff",
+        color: "#5f4cee",
       },
     ],
     []

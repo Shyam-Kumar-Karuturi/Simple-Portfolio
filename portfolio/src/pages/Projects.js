@@ -69,7 +69,7 @@ const Projects = () => {
   return (
     <>
       <header className="relative">
-        <h1>Projects :</h1>
+        <h1 className="text-5xl md:text-6xl !text-[40px] md:!text-[60px]">Projects :</h1>
       </header>
 
       <div className="w-full flex flex-col h-[calc(90vh-64px)]">

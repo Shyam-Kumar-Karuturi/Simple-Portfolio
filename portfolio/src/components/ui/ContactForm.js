@@ -38,10 +38,10 @@ function ContactForm() {
 
     try {
       await emailjs.sendForm(
-        "karuturi's_gmail",
-        "template_u42lte1",
+        process.env.REACT_APP_EMAILJS_SERVICE_ID,
+        process.env.REACT_APP_EMAILJS_TEMPLATE_ID,
         formRef.current,
-        "nswUnlqvc0CrlFt3K"
+        process.env.REACT_APP_EMAILJS_PUBLIC_KEY
       );
       showNotification("success", `Thank you, ${fullName}! Your message has been sent.`);
       formRef.current.reset();

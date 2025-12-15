@@ -80,18 +80,18 @@ function ProjectCard({
         </div>
 
         {/* Project Title */}
-        <h3 className="text-sm md:text-base font-bold text-sky-300 mt-2 
+        <h3 className="text-xs md:text-sm font-bold text-sky-300 mt-2 
                        group-hover:text-sky-400 transition-colors duration-300">
           {title}
         </h3>
 
         {/* Technology Badges */}
         {technologies.length > 0 && (
-          <div className="mt-1 text-xs font-medium uppercase text-purple-800 space-x-2 space-y-2">
+          <div className="mt-1 text-[10px] font-medium uppercase text-purple-800 space-x-2 space-y-2">
             {technologies.map((tech) => (
               <div
                 key={tech.name}
-                className={`inline-flex items-center rounded-md bg-red-50 px-2 py-1 text-xs 
+                className={`inline-flex items-center rounded-md bg-red-50 px-2 py-1 text-[10px] 
                             font-medium text-red-700 ring-1 ring-inset ring-red-600/10 ${tech.style}`}
               >
                 {tech.name}
@@ -103,7 +103,7 @@ function ProjectCard({
         {/* Project Description */}
         <div
           className="flex-grow overflow-y-auto mt-2 text-black bg-violet-400 rounded-xl no-scrollify p-2 
-                     transition-colors duration-300 hover:bg-violet-300"
+                     transition-colors duration-300 hover:bg-violet-300 text-sm"
         >
           <p>{description}</p>
         </div>
