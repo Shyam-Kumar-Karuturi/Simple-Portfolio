@@ -45,10 +45,6 @@ const SkillsData = [
         name: "Three.js",
         icon: Icons.threejsIcon,
       },
-      // {
-      //   name: "GSAP",
-      //   icon: Icons.gsapIcon,
-      // },
     ],
   },
   {
@@ -75,30 +71,6 @@ const SkillsData = [
         name: "Java",
         icon: Icons.javaIcon,
       },
-      // {
-      //     'name': 'HTML',
-      //     'icon': Icons.htmlIcon
-      // },
-      // {
-      //     'name': 'CSS',
-      //     'icon': Icons.cssIcon
-      // },
-      // {
-      //     'name': 'SASS',
-      //     'icon': Icons.sassIcon
-      // },
-      // {
-      //     'name': 'SQL',
-      //     'icon': Icons.sqlIcon
-      // },
-      // {
-      //     'name': 'GraphQL',
-      //     'icon': Icons.graphqlIcon
-      // },
-      // {
-      //     'name': 'PHP',
-      //     'icon': Icons.phpIcon
-      // },
     ],
   },
   {
@@ -137,12 +109,6 @@ const SkillsData = [
         name: "Jira",
         icon: Icons.jiraIcon,
       },
-      // {
-      //     'name': 'AWS',
-      //     'icon': Icons.awsIcon
-      // },
-      // {
-      //     'name': 'Firebase',
       //     'icon': Icons.firebaseIcon
       // },
       // {
@@ -179,66 +145,8 @@ const SkillsData = [
         name: "Search Engine Optimization",
         icon: Icons.seoIcon,
       },
-      // {
-      //     'name': 'Scrum',
-      //     'icon': Icons.scrumIcon
-      // },
-      // {
-      //     'name': 'Kanban',
-      //     'icon': Icons.kanbanIcon
-      // },
-      // {
-      //     'name': 'Waterfall',
-      //     'icon': Icons.waterfallIcon
-      // },
-      // {
-      //     'name': 'DevOps',
-      //     'icon': Icons.devOpsIcon
-      // }
     ],
   },
-  // {
-  //     'skillSet': 'Tools',
-  //     'color': 'bg-blue-500',
-  //     'technologies': [
-  //         {
-  //             'name': 'Git',
-  //             'icon': Icons.gitIcon
-  //         },
-  //         {
-  //             'name': 'GitHub',
-  //             'icon': Icons.githubIcon
-  //         },
-  //         {
-  //             'name': 'GitLab',
-  //             'icon': Icons.gitlabIcon
-  //         },
-  //         {
-  //             'name': 'Jira',
-  //             'icon': Icons.jiraIcon
-  //         },
-  //         {
-  //             'name': 'Confluence',
-  //             'icon': Icons.confluenceIcon
-  //         },
-  //         {
-  //             'name': 'Slack',
-  //             'icon': Icons.slackIcon
-  //         },
-  //         {
-  //             'name': 'Trello',
-  //             'icon': Icons.trelloIcon
-  //         },
-  //         {
-  //             'name': 'Docker',
-  //             'icon': Icons.dockerIcon
-  //         },
-  //         {
-  //             'name': 'Kubernetes',
-  //             'icon': Icons.kubernetesIcon
-  //         },
-  //     ]
-  // },
 ];
 
 export default SkillsData;

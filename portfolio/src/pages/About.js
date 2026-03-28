@@ -1,7 +1,8 @@
-import { useEffect, useRef, useState, useCallback } from "react";
+import { useRef } from "react";
 import Intro3DSection from "./Intro3DModels";
 import { Player } from "@lordicon/react/dist/player.js";
 import Scroll from "../assets/animations/Scroll.json";
+import { useWindowWidth } from "../hooks/useWindowWidth";
 
 const ICON_SIZES = {
   large: 132,
@@ -11,26 +12,11 @@ const ICON_SIZES = {
 
 const About = () => {
   const playerRef = useRef(null);
-
-  const [iconSize, setIconSize] = useState(ICON_SIZES.small);
-
-  // Update icon size based on screen width
-  const updateSize = useCallback(() => {
-    const width = window.innerWidth;
-    if (width >= 1200) {
-      setIconSize(ICON_SIZES.large);
-    } else if (width >= 768) {
-      setIconSize(ICON_SIZES.medium);
-    } else {
-      setIconSize(ICON_SIZES.small);
-    }
-  }, []);
-
-  useEffect(() => {
-    updateSize();
-    window.addEventListener("resize", updateSize);
-    return () => window.removeEventListener("resize", updateSize);
-  }, [updateSize]);
+  const windowWidth = useWindowWidth();
+  const iconSize =
+    windowWidth >= 1200 ? ICON_SIZES.large
+    : windowWidth >= 768 ? ICON_SIZES.medium
+    : ICON_SIZES.small;
 
   const txt = `
 A Full-Stack Developer 💻 passionate about creating intuitive front-end interfaces with React/Angular ⚛️ and building secure, scalable backends with Django/FastAPI 🛠️. 

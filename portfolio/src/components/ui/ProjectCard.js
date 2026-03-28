@@ -13,7 +13,7 @@ function ProjectCard({
   link,
   gitLink,
 }) {
-  const isCorporate = technologies[0]?.name === CORPORATE_PROJECT;
+  const isCorporate = technologies.some((t) => t.name === CORPORATE_PROJECT);
 
   return (
     <div

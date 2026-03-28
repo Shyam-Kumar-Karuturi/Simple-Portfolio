@@ -9,7 +9,6 @@ import bootstrapIcon from "../assets/icons/tech/bootstrap-icon.svg";
 import materialUIIcon from "../assets/icons/tech/material-ui-icon.svg";
 import tailwindcssIcon from "../assets/icons/tech/tailwindcss-icon.svg";
 import threejsIcon from "../assets/icons/tech/threejs-icon.svg";
-import gsapIcon from "../assets/icons/tech/gsap-icon.svg";
 
 // Programming Languages Icons
 import pythonIcon from "../assets/icons/tech/python-icon.svg";
@@ -46,7 +45,6 @@ const icons = {
   materialUIIcon,
   tailwindcssIcon,
   threejsIcon,
-  gsapIcon,
   pythonIcon,
   javascriptIcon,
   typescriptIcon,

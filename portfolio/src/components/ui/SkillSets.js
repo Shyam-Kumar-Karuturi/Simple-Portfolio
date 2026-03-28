@@ -1,19 +1,14 @@
-import React, { useState, useEffect } from "react";
+import React, { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import Technologies from "./Technologies";
 import SkillsData from "../../constants/Skills";
+import { useWindowWidth } from "../../hooks/useWindowWidth";
 
 function SkillSets() {
   const [hoveredSkillSet, setHoveredSkillSet] = useState(null);
   const [activeIndex, setActiveIndex] = useState(0);
-  const [isMobile, setIsMobile] = useState(window.innerWidth <= 768);
-
-  // ✅ Update mobile state on resize
-  useEffect(() => {
-    const handleResize = () => setIsMobile(window.innerWidth <= 768);
-    window.addEventListener("resize", handleResize);
-    return () => window.removeEventListener("resize", handleResize);
-  }, []);
+  const windowWidth = useWindowWidth();
+  const isMobile = windowWidth <= 768;
 
   // ✅ Animation variants for smooth open/close
   const expandVariants = {

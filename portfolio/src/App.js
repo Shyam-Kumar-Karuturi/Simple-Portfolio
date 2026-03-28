@@ -1,4 +1,4 @@
-import React, { useEffect, useState, useCallback } from "react";
+import React, { useEffect, useState, useCallback, Suspense } from "react";
 import $ from "jquery";
 import "jquery-scrollify";
 
@@ -9,47 +9,41 @@ import "./App.css";
 import { useLoader } from "./contexts/LoaderContext";
 import { Atom } from "react-loading-indicators";
 import Preloader from "./components/layout/PreLoader";
+import Pages from "./constants/Pages";
 
 function App() {
   const [activeSection, setActiveSection] = useState("about");
   const { isLoaded } = useLoader(); // centralized loader state
 
   const initializeScrollify = useCallback(() => {
-    const elements = {
-      navigateItems: $(".js--navigate-items"),
-    };
+    // Register easing — jQuery only ships "swing" and "linear" natively
+    $.easing.easeInOutQuart = (x) =>
+      x < 0.5 ? 8 * x * x * x * x : 1 - Math.pow(-2 * x + 2, 4) / 2;
 
-    elements.navigateItems.on("click", ".js--navigate-link", (ev) => {
+    $(".js--navigate-items").on("click", ".js--navigate-link", (ev) => {
       ev.preventDefault();
-      const $this = $(ev.currentTarget);
-      // Get the path from href (e.g., "/about" -> "about")
-      const path = $this.attr("href").replace("/", "");
-      const sectionId = "#" + path;
-      $.scrollify.move(sectionId);
+      const path = $(ev.currentTarget).attr("href").replace("/", "");
+      $.scrollify.move("#" + path);
     });
 
     $.scrollify({
       section: ".js--scrollify",
-      sectionName: "section-name", // Restore to allow named navigation
-      updateHash: false,   // Disable automatic hash updates
+      sectionName: "section-name",
+      updateHash: false,
       standardScrollElements: ".no-scrollify",
       overflowScroll: true,
+      scrollSpeed: 1100,
+      easing: "easeInOutQuart",
       before(index, sections) {
         const ref = sections[index].data("section-name");
         setActiveSection(ref);
-
-        // Update URL without hash using History API
         const newPath = ref === "about" ? "/" : `/${ref}`;
         window.history.replaceState(null, "", newPath);
       },
       afterRender() {
         $("body").css("overflow-x", "hidden");
-
-        // Handle initial load deep linking
-        // Remove leading/trailing slashes
         const initialPath = window.location.pathname.replace(/^\/|\/$/g, "");
-        if (initialPath && initialPath !== "") {
-          // Add small delay to ensure DOM is ready for scrollify movement
+        if (initialPath) {
           setTimeout(() => {
             $.scrollify.move("#" + initialPath);
           }, 500);
@@ -88,6 +82,13 @@ function App() {
 
   return (
     <>
+      {/* Single shared galaxy background — rendered once for all sections */}
+      <div className="fixed inset-0 z-0 bg-black">
+        <Suspense fallback={null}>
+          <Pages.GalaxyAnimation />
+        </Suspense>
+      </div>
+
       <div className="app-container">
         <nav className="section-navigate js--navigate">
           <ul className="flex flex-col items-center section-navigate__items js--navigate-items">

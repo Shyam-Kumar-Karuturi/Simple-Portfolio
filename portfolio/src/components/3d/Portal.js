@@ -13,7 +13,7 @@ import portalFragmentShader from "../../shaders/portal/fragment.js";
 import portalGLB from "../../models/portal.glb";
 import bakedPortal from "../../models/baked.jpg";
 
-import AstronautFlying from "./AstronautFlying.jsx";
+import AstronautFlying from "./AstronautFlying.js";
 import { astronaut } from "../../constants/3DModels.js";
 import linkedInIcon from "../../assets/icons/social/linkedin.svg";
 import gmail from "../../assets/icons/social/gmail.svg";

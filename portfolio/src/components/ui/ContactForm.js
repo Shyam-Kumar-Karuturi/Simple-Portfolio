@@ -107,7 +107,7 @@ function ContactForm() {
               {/* Email Field */}
               <div className="input_wrap">
                 <input
-                  type="text"
+                  type="email"
                   name="mail_id"
                   required
                   className={`text-cyan-100 border-2 px-6 py-4 bg-transparent w-full cus-field ${emailError ? "border-red-500" : "border-purple-800"
@@ -135,7 +135,6 @@ function ContactForm() {
               {/* Message */}
               <div className="input_wrap">
                 <textarea
-                  type="text"
                   name="message"
                   required
                   className="text-cyan-100 border-2 border-purple-800 px-6 py-4 bg-transparent w-full h-24 cus-field"

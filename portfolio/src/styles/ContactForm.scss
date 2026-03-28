@@ -30,13 +30,20 @@
   }
 }
 
-.cus-field[type="text"] {
-  border: 2px solid #afbdcf;
+/* Covers all input types (text, email) AND textarea uniformly */
+.cus-field {
+  border: 2px solid rgb(107 33 168); /* purple-800 */
   border-radius: 5px;
   color: #afbdcf;
   font-size: 18px;
   padding-left: 20px;
   box-shadow: none;
+  transition: border-color 0.2s ease;
+
+  &:focus {
+    outline: none;
+    border-color: rgb(168 85 247); /* purple-500 — bright on focus */
+  }
 }
 
 .cus-field:focus + label,
@@ -68,24 +75,14 @@
   pointer-events: none;
 }
 
+/* Let Tailwind classes on the button control bg/color — no overrides here */
 .cus-btn {
   button {
     font-size: 17px;
     padding: 0.5em 2em;
     border: transparent;
     box-shadow: 2px 2px 4px rgba(0, 0, 0, 0.4);
-    background: dodgerblue;
-    color: white;
     border-radius: 4px;
-  }
-
-  button:hover {
-    background: rgb(2, 0, 36);
-    background: linear-gradient(
-      90deg,
-      rgba(30, 144, 255, 1) 0%,
-      rgba(0, 212, 255, 1) 100%
-    );
   }
 
   button:active {

@@ -1,5 +1,6 @@
-import React, { useEffect, useRef, useState, useCallback } from "react";
+import React, { useEffect, useRef } from "react";
 import { Player } from "@lordicon/react/dist/player.js";
+import { useWindowWidth } from "../hooks/useWindowWidth";
 
 import "../styles/BubbleEffect.css";
 
@@ -11,25 +12,11 @@ const ICON_SIZES = {
 
 function BubbleEffect({ isActive, setActiveSection, label, icon }) {
   const playerRef = useRef(null);
-  const [iconSize, setIconSize] = useState(ICON_SIZES.small);
-
-  // Update icon size based on screen width
-  const updateSize = useCallback(() => {
-    const width = window.innerWidth;
-    if (width >= 1200) {
-      setIconSize(ICON_SIZES.large);
-    } else if (width >= 768) {
-      setIconSize(ICON_SIZES.medium);
-    } else {
-      setIconSize(ICON_SIZES.small);
-    }
-  }, []);
-
-  useEffect(() => {
-    updateSize();
-    window.addEventListener("resize", updateSize);
-    return () => window.removeEventListener("resize", updateSize);
-  }, [updateSize]);
+  const windowWidth = useWindowWidth();
+  const iconSize =
+    windowWidth >= 1200 ? ICON_SIZES.large
+    : windowWidth >= 768 ? ICON_SIZES.medium
+    : ICON_SIZES.small;
 
   // Play animation whenever active state changes
   useEffect(() => {

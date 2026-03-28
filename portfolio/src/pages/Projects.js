@@ -1,65 +1,54 @@
-import React, { useState, useEffect, useCallback, useMemo } from "react";
+import React, { useState, useEffect, useCallback } from "react";
 import { motion } from "framer-motion";
 import Tilt from "react-parallax-tilt";
 
 import ProjectCard from "../components/ui/ProjectCard";
+import { useWindowWidth } from "../hooks/useWindowWidth";
 
 import backwardArrow from "../assets/icons/ui/backwardArrow.svg";
 import forwardArrow from "../assets/icons/ui/forwardArrow.svg";
 
 import projectsData from "../constants/Projects";
 
+// Static: defined once, not recreated on every render
+const FADE_IN_PARAMS = { direction: "right", type: "spring", delay: 0, duration: 0.75 };
+
+const getFadeInVariants = ({ direction, type, delay, duration }) => ({
+  hidden: {
+    x: direction === "left" ? 100 : direction === "right" ? -100 : 0,
+    y: direction === "up" ? 100 : direction === "down" ? -100 : 0,
+    opacity: 0,
+  },
+  show: {
+    x: 0,
+    y: 0,
+    opacity: 1,
+    transition: { type, delay, duration, ease: "easeOut" },
+  },
+});
+
+const fadeInVariants = getFadeInVariants(FADE_IN_PARAMS);
+
 const Projects = () => {
-  const fadeInParams = {
-    direction: "right",
-    type: "spring",
-    delay: 0,
-    duration: 0.75,
-  };
 
-  // Determine number of visible cards based on window width
+  const windowWidth = useWindowWidth();
+
   const getCardsToShow = useCallback(() => {
-    const width = window.innerWidth;
-    if (width >= 1024) return 4;
-    if (width >= 768) return 3;
+    if (windowWidth >= 1024) return 4;
+    if (windowWidth >= 768) return 3;
     return 1;
-  }, []);
+  }, [windowWidth]);
 
-  const [cardsToShow, setCardsToShow] = useState(getCardsToShow());
+  const [cardsToShow, setCardsToShow] = useState(() => getCardsToShow());
   const [visibleProjects, setVisibleProjects] = useState(
-    Array.from({ length: getCardsToShow() }, (_, i) => i)
+    () => Array.from({ length: getCardsToShow() }, (_, i) => i)
   );
 
   useEffect(() => {
-    const handleResize = () => {
-      const newCardsToShow = getCardsToShow();
-      setCardsToShow(newCardsToShow);
-      setVisibleProjects((prev) =>
-        Array.from({ length: newCardsToShow }, (_, i) => i)
-      );
-    };
-
-    window.addEventListener("resize", handleResize);
-    return () => window.removeEventListener("resize", handleResize);
+    const newCardsToShow = getCardsToShow();
+    setCardsToShow(newCardsToShow);
+    setVisibleProjects(Array.from({ length: newCardsToShow }, (_, i) => i));
   }, [getCardsToShow]);
-
-  const fadeIn = useMemo(
-    () =>
-      ({ direction, type, delay, duration }) => ({
-        hidden: {
-          x: direction === "left" ? 100 : direction === "right" ? -100 : 0,
-          y: direction === "up" ? 100 : direction === "down" ? -100 : 0,
-          opacity: 0,
-        },
-        show: {
-          x: 0,
-          y: 0,
-          opacity: 1,
-          transition: { type, delay, duration, ease: "easeOut" },
-        },
-      }),
-    []
-  );
 
   const cardWidth = "90%";
   const cardHeight = "calc(100% - 40px)";
@@ -76,15 +65,14 @@ const Projects = () => {
         <div className="h-full flex flex-wrap justify-center items-center">
           <div className="relative flex flex-row h-full w-full justify-between">
             {/* Previous Arrow */}
-            <button disabled={visibleProjects[0] === 0}>
+            <button
+              disabled={visibleProjects[0] === 0}
+              onClick={() => setVisibleProjects(visibleProjects.map((i) => i - 1))}
+            >
               <img
                 src={backwardArrow}
                 alt="previous"
-                className={`max-w-12 ${visibleProjects[0] === 0 ? "opacity-40" : ""
-                  }`}
-                onClick={() =>
-                  setVisibleProjects(visibleProjects.map((i) => i - 1))
-                }
+                className={`max-w-12 ${visibleProjects[0] === 0 ? "opacity-40" : ""}`}
               />
             </button>
 
@@ -99,7 +87,7 @@ const Projects = () => {
                     options={{ max: 45, scale: 1, speed: 450 }}
                   >
                     <motion.div
-                      variants={fadeIn(fadeInParams)}
+                      variants={fadeInVariants}
                       className="h-full green-pink-gradient rounded-[20px] shadow-card overflow-visible proj-card"
                     >
                       <div className="bg-tertiary rounded-[20px] flex flex-col justify-evenly items-center h-full">
@@ -121,22 +109,17 @@ const Projects = () => {
 
             {/* Next Arrow */}
             <button
-              disabled={
-                visibleProjects[visibleProjects.length - 1] ===
-                projectsData.length - 1
-              }
+              disabled={visibleProjects[visibleProjects.length - 1] === projectsData.length - 1}
+              onClick={() => setVisibleProjects(visibleProjects.map((i) => i + 1))}
             >
               <img
                 src={forwardArrow}
                 alt="next"
-                className={`max-w-12 ${visibleProjects[visibleProjects.length - 1] ===
-                  projectsData.length - 1
-                  ? "opacity-40"
-                  : ""
-                  }`}
-                onClick={() =>
-                  setVisibleProjects(visibleProjects.map((i) => i + 1))
-                }
+                className={`max-w-12 ${
+                  visibleProjects[visibleProjects.length - 1] === projectsData.length - 1
+                    ? "opacity-40"
+                    : ""
+                }`}
               />
             </button>
           </div>
