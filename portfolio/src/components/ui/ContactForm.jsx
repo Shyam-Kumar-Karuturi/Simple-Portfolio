@@ -1,22 +1,16 @@
 import { useState, useRef, useCallback, useEffect } from "react";
-import emailjs from "@emailjs/browser";
+import { sendContactMessage } from "../../services/sendContactMessage";
 import "../../styles/ContactForm.scss";
 
 const NOTIFICATION_TIMEOUT = 5000;
 const EMAIL_REGEX = /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/;
 
-// EmailJS "Space Portfolio's Gmail Message Generator" template.
-// Each key below is a {{variable}} used in that template:
-//   Subject:  Message from - {{first_name}} || {{mail_id}} regarding {{subject}}
-//   Body:     {{first_name}}, {{last_name}}, {{mail_id}}, {{subject}}, {{message}}
-//   Reply To: {{mail_id}}  (so it must be a valid email address)
+// Form field names. They are also the {{variables}} of the EmailJS backup template
+// ("Space Portfolio's Gmail Message Generator"); mail_id is used as Reply-To.
 const TEMPLATE_FIELDS = ["first_name", "last_name", "mail_id", "subject", "message"];
 
-const EMAILJS_CONFIG = {
-  serviceId: import.meta.env.REACT_APP_EMAILJS_SERVICE_ID,
-  templateId: import.meta.env.REACT_APP_EMAILJS_TEMPLATE_ID,
-  publicKey: import.meta.env.REACT_APP_EMAILJS_PUBLIC_KEY,
-};
+// Hidden "honeypot" field: invisible to people, but spam bots tend to fill it in
+const HONEYPOT_FIELD = "_honey";
 
 function ContactForm() {
   const formRef = useRef(null);
@@ -43,8 +37,17 @@ function ContactForm() {
     if (!formRef.current) return;
     setDisableSubmit(true);
 
-    // Build exactly the variables the EmailJS template expects, trimmed
+    // Build exactly the fields we send, trimmed
     const formData = new FormData(formRef.current);
+
+    // A bot filled the honeypot: act as if it worked, but send nothing
+    if (String(formData.get(HONEYPOT_FIELD) ?? "").trim()) {
+      showNotification("success", "Thank you! Your message has been sent.");
+      formRef.current.reset();
+      setDisableSubmit(false);
+      return;
+    }
+
     const templateParams = Object.fromEntries(
       TEMPLATE_FIELDS.map((field) => [field, String(formData.get(field) ?? "").trim()])
     );
@@ -66,23 +69,15 @@ function ContactForm() {
       return;
     }
 
-    const { serviceId, templateId, publicKey } = EMAILJS_CONFIG;
-    if (!serviceId || !templateId || !publicKey) {
-      console.error(
-        "EmailJS is not configured: set REACT_APP_EMAILJS_SERVICE_ID, REACT_APP_EMAILJS_TEMPLATE_ID and REACT_APP_EMAILJS_PUBLIC_KEY in .env"
-      );
-      showNotification("error", "Something went wrong! Please try again later.");
-      setDisableSubmit(false);
-      return;
-    }
-
     const fullName = `${templateParams.first_name} ${templateParams.last_name}`;
 
     try {
-      await emailjs.send(serviceId, templateId, templateParams, { publicKey });
+      // FormSubmit first; EmailJS automatically takes over if it fails
+      await sendContactMessage(templateParams);
       showNotification("success", `Thank you, ${fullName}! Your message has been sent.`);
       formRef.current.reset();
-    } catch {
+    } catch (error) {
+      console.error("[contact]", error);
       showNotification("error", "Something went wrong! Please try again later.");
     } finally {
       setDisableSubmit(false);
@@ -118,6 +113,15 @@ function ContactForm() {
             Drop a message :
           </h1>
           <form ref={formRef} onSubmit={sendEmail}>
+            {/* Spam trap: hidden from people and screen readers, often filled by bots */}
+            <input
+              type="text"
+              name={HONEYPOT_FIELD}
+              tabIndex={-1}
+              autoComplete="off"
+              aria-hidden="true"
+              style={{ display: "none" }}
+            />
             <div className="flex flex-col gap-y-8 py-4 w-full mt-3">
               {/* Name Fields */}
               <div className="flex flex-col md:flex-row justify-start space-y-8 md:space-y-0 md:space-x-8">
