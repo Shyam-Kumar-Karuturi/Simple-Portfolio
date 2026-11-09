@@ -5,6 +5,19 @@ import "../../styles/ContactForm.scss";
 const NOTIFICATION_TIMEOUT = 5000;
 const EMAIL_REGEX = /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/;
 
+// EmailJS "Space Portfolio's Gmail Message Generator" template.
+// Each key below is a {{variable}} used in that template:
+//   Subject:  Message from - {{first_name}} || {{mail_id}} regarding {{subject}}
+//   Body:     {{first_name}}, {{last_name}}, {{mail_id}}, {{subject}}, {{message}}
+//   Reply To: {{mail_id}}  (so it must be a valid email address)
+const TEMPLATE_FIELDS = ["first_name", "last_name", "mail_id", "subject", "message"];
+
+const EMAILJS_CONFIG = {
+  serviceId: import.meta.env.REACT_APP_EMAILJS_SERVICE_ID,
+  templateId: import.meta.env.REACT_APP_EMAILJS_TEMPLATE_ID,
+  publicKey: import.meta.env.REACT_APP_EMAILJS_PUBLIC_KEY,
+};
+
 function ContactForm() {
   const formRef = useRef(null);
   const [status, setStatus] = useState({ type: "", message: "" });
@@ -30,27 +43,43 @@ function ContactForm() {
     if (!formRef.current) return;
     setDisableSubmit(true);
 
+    // Build exactly the variables the EmailJS template expects, trimmed
     const formData = new FormData(formRef.current);
-    const firstName = formData.get("first_name")?.trim();
-    const lastName = formData.get("last_name")?.trim();
-    const email = formData.get("mail_id")?.trim();
-    const fullName = `${firstName} ${lastName}`.trim() || "Anonymous";
+    const templateParams = Object.fromEntries(
+      TEMPLATE_FIELDS.map((field) => [field, String(formData.get(field) ?? "").trim()])
+    );
 
-    // Validate email
-    if (!EMAIL_REGEX.test(email)) {
-      setEmailError(true);
+    // mail_id is also the template's Reply-To address. Update the inline error on
+    // every submit so a stale "invalid email" message never lingers.
+    const emailValid = EMAIL_REGEX.test(templateParams.mail_id);
+    setEmailError(!emailValid && templateParams.mail_id !== "");
+
+    // `required` lets whitespace-only input through; every template field must have content
+    if (TEMPLATE_FIELDS.some((field) => !templateParams[field])) {
+      showNotification("error", "Please fill in all the fields.");
       setDisableSubmit(false);
       return;
     }
-    setEmailError(false);
+
+    if (!emailValid) {
+      setDisableSubmit(false);
+      return;
+    }
+
+    const { serviceId, templateId, publicKey } = EMAILJS_CONFIG;
+    if (!serviceId || !templateId || !publicKey) {
+      console.error(
+        "EmailJS is not configured: set REACT_APP_EMAILJS_SERVICE_ID, REACT_APP_EMAILJS_TEMPLATE_ID and REACT_APP_EMAILJS_PUBLIC_KEY in .env"
+      );
+      showNotification("error", "Something went wrong! Please try again later.");
+      setDisableSubmit(false);
+      return;
+    }
+
+    const fullName = `${templateParams.first_name} ${templateParams.last_name}`;
 
     try {
-      await emailjs.sendForm(
-        import.meta.env.REACT_APP_EMAILJS_SERVICE_ID,
-        import.meta.env.REACT_APP_EMAILJS_TEMPLATE_ID,
-        formRef.current,
-        import.meta.env.REACT_APP_EMAILJS_PUBLIC_KEY
-      );
+      await emailjs.send(serviceId, templateId, templateParams, { publicKey });
       showNotification("success", `Thank you, ${fullName}! Your message has been sent.`);
       formRef.current.reset();
     } catch {
@@ -96,6 +125,7 @@ function ContactForm() {
                   <input
                     type="text"
                     name="first_name"
+                    autoComplete="given-name"
                     required
                     className="text-cyan-100 border-2 border-purple-800 px-6 py-4 bg-transparent w-full cus-field"
                   />
@@ -105,6 +135,7 @@ function ContactForm() {
                   <input
                     type="text"
                     name="last_name"
+                    autoComplete="family-name"
                     required
                     className="text-cyan-100 border-2 border-purple-800 px-6 py-4 bg-transparent w-full cus-field"
                   />
@@ -117,6 +148,8 @@ function ContactForm() {
                 <input
                   type="text"
                   name="mail_id"
+                  autoComplete="email"
+                  inputMode="email"
                   required
                   className={`text-cyan-100 border-2 px-6 py-4 bg-transparent w-full cus-field ${emailError ? "border-red-500" : "border-purple-800"
                     }`}

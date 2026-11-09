@@ -30,13 +30,20 @@
   }
 }
 
-.cus-field[type="text"] {
+// textarea.cus-field: textareas have no type attribute, but should look like the inputs
+.cus-field[type="text"],
+textarea.cus-field {
   border: 2px solid #afbdcf;
   border-radius: 5px;
   color: #afbdcf;
   font-size: 18px;
   padding-left: 20px;
   box-shadow: none;
+}
+
+// Invalid email: must come after the rule above to win over its border color
+.cus-field.border-red-500 {
+  border-color: #ef4444;
 }
 
 .cus-field:focus + label,

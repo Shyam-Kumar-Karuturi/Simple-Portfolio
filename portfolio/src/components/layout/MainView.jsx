@@ -10,6 +10,9 @@ import BubbleEffect from "../BubbleEffect";
 // Loaded lazily so the loading screen can appear before three.js & co. are downloaded.
 function MainView() {
   const [activeSection, setActiveSection] = useState("about");
+  // Sections whose 3D canvases keep animating. During a scroll this holds both the
+  // section being left and the one arriving, so neither freezes mid-animation.
+  const [animatedSections, setAnimatedSections] = useState(["about"]);
 
   useEffect(() => {
     const $navigateItems = $(".js--navigate-items");
@@ -30,10 +33,15 @@ function MainView() {
       before(index, sections) {
         const ref = sections[index].data("section-name");
         setActiveSection(ref);
+        setAnimatedSections((prev) => (prev.includes(ref) ? prev : [...prev, ref]));
 
         // Update URL without hash using History API
         const newPath = ref === "about" ? "/" : `/${ref}`;
         window.history.replaceState(null, "", newPath);
+      },
+      after(index, sections) {
+        // Scroll finished: only the section now on screen keeps animating
+        setAnimatedSections([sections[index].data("section-name")]);
       },
       afterRender() {
         $("body").css("overflow-x", "hidden");
@@ -80,7 +88,7 @@ function MainView() {
           <Section
             key={section.name}
             section={section}
-            isActive={activeSection === section.name}
+            isActive={animatedSections.includes(section.name)}
           />
         ))}
       </div>
