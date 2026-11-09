@@ -1,4 +1,4 @@
-import React, { useRef, useState, useEffect } from "react";
+import { useRef, useState, useEffect } from "react";
 import { useFrame, useThree } from "@react-three/fiber";
 import { useFBX } from "@react-three/drei";
 
@@ -14,14 +14,13 @@ export default function AstronautFlying({
   const glowRef = useRef();
   const { size, gl } = useThree(); // gl for cursor styling
 
-  const [mousePos, setMousePos] = useState({ x: 0, y: 0 });
-
-  // Mouse position for rotation
+  // Mouse position for rotation (kept in a ref so mouse moves don't re-render the model)
+  const mouse = useRef({ x: 0, y: 0 });
   useEffect(() => {
     const handleMouseMove = (e) => {
       const x = (e.clientX / size.width - 0.5) * 2;
       const y = (e.clientY / size.height - 0.5) * 2;
-      setMousePos({ x, y });
+      mouse.current = { x, y };
     };
     window.addEventListener("mousemove", handleMouseMove);
     return () => window.removeEventListener("mousemove", handleMouseMove);
@@ -47,8 +46,8 @@ export default function AstronautFlying({
       ref.current.rotation.x += rotationSpeed * 0.6;
 
       // Mouse-based rotation
-      ref.current.rotation.y += mousePos.x * 0.05;
-      ref.current.rotation.x += -mousePos.y * 0.05;
+      ref.current.rotation.y += mouse.current.x * 0.05;
+      ref.current.rotation.x += -mouse.current.y * 0.05;
     }
 
     if (glowRef.current) {
