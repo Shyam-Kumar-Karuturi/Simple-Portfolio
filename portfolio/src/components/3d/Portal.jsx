@@ -18,7 +18,7 @@ import { astronaut } from "../../constants/3DModels.js";
 import linkedInIcon from "../../assets/icons/social/linkedin.svg";
 import gmail from "../../assets/icons/social/gmail.svg";
 import git from "../../assets/git.png";
-import Bubble3D from "./Bubble3d.js";
+import Bubble3D from "./Bubble3d.jsx";
 import { useEffect, useRef, useState, useCallback, useMemo } from "react";
 
 // Custom Shader
@@ -181,7 +181,3 @@ export default function Portal() {
     </>
   );
 }
-
-// ✅ Preload assets
-// useGLTF.preload(portalGLB);
-// useTexture.preload(bakedPortal);

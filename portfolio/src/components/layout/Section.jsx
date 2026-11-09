@@ -1,17 +1,17 @@
 import { Suspense } from "react";
 import Pages from "../../constants/Pages";
 
-function Section({ section }) {
+function Section({ section, isActive }) {
   const Component = section.component;
 
   return (
     <section
-      className={`section__${section.name} is--scrolled js--scrollify ${section.zIndex} sticky top-0 fullHeight`}
+      className={`section__${section.name} is--scrolled js--scrollify sticky top-0 fullHeight`}
       data-section-name={section.name}
     >
       <div className="absolute w-full h-full bg-black">
         <Suspense fallback={<div className="h-full w-full bg-black" />}>
-          <Pages.GalaxyAnimation />
+          <Pages.GalaxyAnimation isActive={isActive} />
         </Suspense>
       </div>
       <div className={`${section.name === "about" ? "absolute" : ""} w-full top-0 left-0 p-4`}>
@@ -22,7 +22,7 @@ function Section({ section }) {
             </div>
           }
         >
-          <Component />
+          <Component isActive={isActive} />
         </Suspense>
       </div>
     </section>

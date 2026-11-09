@@ -1,4 +1,3 @@
-import React from "react";
 import experienceData from "../constants/Experience";
 import "../styles/ExperienceTimeline.scss";
 

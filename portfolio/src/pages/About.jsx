@@ -9,7 +9,7 @@ const ICON_SIZES = {
   small: 84,
 };
 
-const About = () => {
+const About = ({ isActive = true }) => {
   const playerRef = useRef(null);
 
   const [iconSize, setIconSize] = useState(ICON_SIZES.small);
@@ -64,7 +64,7 @@ I turn complex challenges into elegant solutions ✨ and constantly explore new 
 
       {/* 🔹 Bottom Section (on mobile/tablet), Right on desktop */}
       <div className="h-1/2 lg:h-full w-full lg:w-1/2 h-[300px] h-[50vh] bg-transparent">
-        <Intro3DSection />
+        <Intro3DSection isActive={isActive} />
       </div>
     </div>
   );

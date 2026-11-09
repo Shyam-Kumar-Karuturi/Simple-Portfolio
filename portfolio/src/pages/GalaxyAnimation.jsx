@@ -1,4 +1,4 @@
-import React, { useRef, useMemo, useEffect } from "react";
+import { useRef, useMemo, useEffect } from "react";
 import { Canvas, useFrame, useThree } from "@react-three/fiber";
 import { BufferGeometry, Float32BufferAttribute, PointsMaterial } from "three";
 
@@ -10,7 +10,7 @@ const CAMERA_SMOOTHNESS = 0.05;
 
 const Stars = () => {
   const mesh = useRef();
-  const { camera, mouse, scene } = useThree();
+  const { camera, pointer, scene } = useThree();
 
   // Precompute random star positions
   const positions = useMemo(() => {
@@ -52,8 +52,8 @@ const Stars = () => {
       mesh.current.rotation.y += 0.001;
     }
 
-    const targetX = mouse.x * 500;
-    const targetY = -mouse.y * 500;
+    const targetX = pointer.x * 500;
+    const targetY = -pointer.y * 500;
 
     camera.position.x += (targetX - camera.position.x) * CAMERA_SMOOTHNESS;
     camera.position.y += (targetY - camera.position.y) * CAMERA_SMOOTHNESS;
@@ -64,10 +64,15 @@ const Stars = () => {
   return <points ref={mesh} geometry={geometry} material={material} />;
 };
 
-const GalaxyAnimation = () => {
+// Every section has its own star field; only the visible one keeps animating.
+// "demand" still renders on mount/resize, so hidden sections keep a static frame.
+const GalaxyAnimation = ({ isActive = true }) => {
   return (
     <div className="h-screen">
-      <Canvas camera={{ position: [0, 0, 500], fov: 80 }}>
+      <Canvas
+        camera={{ position: [0, 0, 500], fov: 80 }}
+        frameloop={isActive ? "always" : "demand"}
+      >
         <Stars />
       </Canvas>
     </div>

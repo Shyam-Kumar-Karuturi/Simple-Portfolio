@@ -9,7 +9,7 @@ const ICON_SIZES = {
   small: 36,
 };
 
-function BubbleEffect({ isActive, setActiveSection, label, icon }) {
+function BubbleEffect({ isActive, icon }) {
   const playerRef = useRef(null);
   const [iconSize, setIconSize] = useState(ICON_SIZES.small);
 
@@ -39,10 +39,7 @@ function BubbleEffect({ isActive, setActiveSection, label, icon }) {
   }, [isActive]);
 
   return (
-    <div
-      className="flex flex-col items-center justify-around relative cursor-pointer"
-      onClick={() => setActiveSection(label)}
-    >
+    <div className="flex flex-col items-center justify-around relative cursor-pointer">
       <label className="flex items-center justify-center relative wrapper bubb">
         <input
           type="checkbox"
@@ -50,11 +47,6 @@ function BubbleEffect({ isActive, setActiveSection, label, icon }) {
           value="on"
           className={`bubble ${isActive ? "active-section" : ""}`}
           readOnly
-        />
-
-        <div
-          className={`absolute top-20 z-10 max-w-fit h-auto p-1 rounded-lg shadow-md flex items-center justify-around transition-colors duration-200 ${isActive ? "text-green-700" : ""
-            }`}
         />
 
         <div className="lord-icon flex absolute 3xl:top-1 3xl:left-1 4xl:top-1 4xl:left-1">

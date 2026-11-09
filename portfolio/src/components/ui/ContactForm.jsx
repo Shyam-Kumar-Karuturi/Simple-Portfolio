@@ -1,4 +1,4 @@
-import React, { useState, useRef, useCallback } from "react";
+import { useState, useRef, useCallback, useEffect } from "react";
 import emailjs from "@emailjs/browser";
 import "../../styles/ContactForm.scss";
 
@@ -11,16 +11,24 @@ function ContactForm() {
   const [disableSubmit, setDisableSubmit] = useState(false);
   const [emailError, setEmailError] = useState(false);
 
+  const notificationTimer = useRef(null);
+
+  // Clear any pending notification timer on unmount
+  useEffect(() => () => clearTimeout(notificationTimer.current), []);
+
   const showNotification = useCallback((type, message) => {
+    clearTimeout(notificationTimer.current); // a new message resets the timer
     setStatus({ type, message });
-    setTimeout(() => setStatus({ type: "", message: "" }), NOTIFICATION_TIMEOUT);
+    notificationTimer.current = setTimeout(
+      () => setStatus({ type: "", message: "" }),
+      NOTIFICATION_TIMEOUT
+    );
   }, []);
 
   const sendEmail = async (e) => {
     e.preventDefault();
-    setDisableSubmit(true);
-
     if (!formRef.current) return;
+    setDisableSubmit(true);
 
     const formData = new FormData(formRef.current);
     const firstName = formData.get("first_name")?.trim();
@@ -38,14 +46,14 @@ function ContactForm() {
 
     try {
       await emailjs.sendForm(
-        process.env.REACT_APP_EMAILJS_SERVICE_ID,
-        process.env.REACT_APP_EMAILJS_TEMPLATE_ID,
+        import.meta.env.REACT_APP_EMAILJS_SERVICE_ID,
+        import.meta.env.REACT_APP_EMAILJS_TEMPLATE_ID,
         formRef.current,
-        process.env.REACT_APP_EMAILJS_PUBLIC_KEY
+        import.meta.env.REACT_APP_EMAILJS_PUBLIC_KEY
       );
       showNotification("success", `Thank you, ${fullName}! Your message has been sent.`);
       formRef.current.reset();
-    } catch (error) {
+    } catch {
       showNotification("error", "Something went wrong! Please try again later.");
     } finally {
       setDisableSubmit(false);
@@ -135,7 +143,6 @@ function ContactForm() {
               {/* Message */}
               <div className="input_wrap">
                 <textarea
-                  type="text"
                   name="message"
                   required
                   className="text-cyan-100 border-2 border-purple-800 px-6 py-4 bg-transparent w-full h-24 cus-field"
