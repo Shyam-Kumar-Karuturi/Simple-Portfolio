@@ -19,10 +19,6 @@ html,
   transition: opacity 0.05s ease;
 }
 
-.section-navigate.is--inactive {
-  opacity: 0;
-}
-
 .section-navigate__items::before {
   content: "";
   width: 1px;
@@ -50,10 +46,6 @@ html,
   position: relative;
 }
 
-.section-navigate__link:hover .section-navigate__name {
-  opacity: 1;
-}
-
 .section-navigate__link.is--active::before {
   content: "\25CF";
   width: 20px;
@@ -61,19 +53,6 @@ html,
   font-size: 20px;
   left: 0;
   display: none;
-}
-
-.section-navigate__name {
-  position: absolute;
-  top: 5px;
-  right: 23px;
-  color: white;
-  font-size: 12px;
-  text-transform: uppercase;
-  font-weight: 100;
-  letter-spacing: 2px;
-  opacity: 0;
-  transition: opacity 0.5s ease;
 }
 
 .fullHeight {
@@ -93,7 +72,8 @@ header h1 {
   header h1 {
     font-size: 40px;
   }
-  proj-card {
+
+  .proj-card {
     height: 100%;
   }
 }

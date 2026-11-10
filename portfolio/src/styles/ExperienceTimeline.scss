@@ -258,7 +258,7 @@ ul {
 }
 
 #timeline ul li:nth-child(odd) .cont:after {
-  border-color: transparent #222223;
+  border-color: transparent;
   top: 50%;
   left: -9px;
   -webkit-transform: translate(0, -50%);
@@ -266,7 +266,7 @@ ul {
 }
 
 #timeline ul li:nth-child(even) .cont:after {
-  border-color: transparent #222223;
+  border-color: transparent;
   top: 50%;
   right: -9px;
   -webkit-transform: translate(0, -50%);
@@ -284,18 +284,6 @@ ul {
   color: #000000;
   text-align: center;
   border-radius: 3px;
-}
-
-.copy-right {
-  color: #7ab800;
-  text-align: center;
-  text-transform: uppercase;
-  padding: 130px 0 20px;
-}
-
-.copy-right a {
-  color: #0085c3;
-  text-transform: capitalize;
 }
 
 @media screen and (max-width: 1024px) {
@@ -343,7 +331,7 @@ ul {
   }
 
   #timeline ul li:nth-child(even) .cont:after {
-    border-color: transparent #222223;
+    border-color: transparent;
     top: 50%;
     left: -9px;
     -webkit-transform: translate(0, -50%);

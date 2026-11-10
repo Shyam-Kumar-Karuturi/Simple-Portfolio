@@ -6,7 +6,7 @@ Welcome to my personal portfolio project! This repository showcases my work as a
 
 ## 🔗 Live Demo
 
-[View Portfolio Live](https://www.shyam-kumar-karuturi.online/)
+[View Portfolio Live](https://www.space.shyam-kumar-karuturi.website/)
 
 [View Portfolio Github Code](https://github.com/Shyam-Kumar-Karuturi/Simple-Portfolio/)
 
